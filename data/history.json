@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-01",
+    "products": [
+      "Anker Soundcore Space One ワイヤレスヘッドホン",
+      "Huawei FreeBuds SE ANC ワイヤレスイヤホン",
+      "Transcend Stick SSD 128GB ESD310",
+      "Logitech MK270 ワイヤレスマウス&キーボードセット",
+      "Type-C 急速充電ケーブル 1m",
+      "PD急速充電器 20W USB-C アダプター"
+    ]
+  },
+  {
     "date": "2026-11-30",
     "products": [
       "ワイヤレスイヤホン",
@@ -314,17 +325,6 @@
       "スマートウォッチ レディース 小さめ AMOLED搭載 常時表示 メンズ iPh",
       "Anker USB-C ケーブル 1m 2本セット",
       "パナソニック エボルタネオ 単3形 8本パック"
-    ]
-  },
-  {
-    "date": "2026-11-01",
-    "products": [
-      "HUAWEI FreeBuds SE 4 ANC",
-      "Transcend 256GB ポータブルSSD",
-      "NiPoGi Mini PC N3350 8GB/256GB",
-      "Logitech MK270 ワイヤレスセット",
-      "マルチカードリーダー iPhone対応",
-      "スマホスタンド 高評価モデル"
     ]
   }
 ]
