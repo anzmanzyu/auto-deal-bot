@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-04",
+    "products": [
+      "Logitech Signature M650 ワイヤレスマウス",
+      "Logitech M350s Pebble ワイヤレスマウス",
+      "Ortizan X10B 防水 Bluetoothスピーカー",
+      "10インチ Android タブレット (Wi‑Fi)",
+      "コンパクト 6800mAh モバイルバッテリー",
+      "LDC 炭酸水 500ml 24本"
+    ]
+  },
+  {
     "date": "2026-12-03",
     "products": [
       "EDIFIER W820NB PLUS Gen2 ワイヤレスヘッドホン",
@@ -313,17 +324,6 @@
       "JBL TUNE BEAM ワイヤレスイヤホン",
       "スマホスタンド 2段式",
       "iPhoneリングベルト 1000円"
-    ]
-  },
-  {
-    "date": "2026-11-04",
-    "products": [
-      "JBL GO 4 Bluetoothスピーカー",
-      "Ortizan X10B 防塵防水 Bluetoothスピーカー",
-      "Bluetooth 5ボタン ワイヤレスマウス",
-      "iPad A16対応 キーボードケース＋Bluetoothマウス",
-      "スマホスタンド 高さ調整 2点セット",
-      "シリカ水 2L×9本 ボトルセット"
     ]
   }
 ]
