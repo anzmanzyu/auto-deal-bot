@@ -883,36 +883,6 @@ def specs_html(deal):
     return f'<div class="flex flex-wrap gap-1.5 mt-2.5">{chips}</div>' if chips else ""
 
 
-def hero_visual_html(deals, root):
-    """トップの絵の代わりに、今日の上位商品の写真を並べる。写真が足りない日は従来のイラスト"""
-    shots = [(i, d) for i, d in enumerate(deals, 1) if d["slot"] == "main" and d.get("image_url")][:3]
-    if len(shots) < 3:
-        return (f'<img src="{root}img/hero.svg" alt="" class="w-full max-w-[28rem] ml-auto">',
-                f'<img src="{root}img/hero.svg" alt="" class="md:hidden w-full max-w-[17rem] mx-auto mt-4 -mb-1">')
-
-    def tile(idx, deal, cls, img_pad):
-        art = f"{root}img/items/{item_art(deal)}.svg"
-        price = ""
-        try:
-            price = f'<span class="num">¥{int(deal["price_yen"]):,}</span>' if deal.get("price_yen") else ""
-        except (TypeError, ValueError):
-            pass
-        return (f'<a href="#deal-{idx}" class="hero-shot {cls}">'
-                f'<img src="{html.escape(deal["image_url"])}" alt="{html.escape(deal["product_name"])}" class="w-full h-full object-contain {img_pad}" '
-                f'onerror="this.onerror=null;this.src=\'{art}\'">'
-                f'<span class="hero-tag"><b>{"No.1" if idx == 1 else f"{idx}位"}</b>{price}</span></a>')
-
-    (i1, d1), (i2, d2), (i3, d3) = shots
-    desktop = (f'<div class="relative w-full max-w-[28rem] aspect-square ml-auto">'
-               + tile(i1, d1, "absolute left-0 top-[12%] w-[62%] aspect-square -rotate-2", "p-5")
-               + tile(i2, d2, "absolute right-0 top-0 w-[42%] aspect-square rotate-3", "p-3")
-               + tile(i3, d3, "absolute right-[4%] bottom-[6%] w-[42%] aspect-square -rotate-1", "p-3")
-               + '</div>')
-    mobile = ('<div class="md:hidden grid grid-cols-3 gap-2.5 mt-5">'
-              + "".join(tile(i, d, "relative aspect-square", "p-2") for i, d in shots) + '</div>')
-    return desktop, mobile
-
-
 def badges_html(deal):
     if deal.get("badge") not in BADGES.values():  # 過去データに残る根拠のないバッジは出さない
         deal = dict(deal, badge=BADGES["impulse"] if deal.get("slot") == "impulse" else BADGES["main"])
@@ -1024,7 +994,7 @@ def reasons_html(deal, text_cls="text-sm"):
 # GoatCounter でストアへのリンクのクリック数を数える（Cookieなし）。管理画面には click-ストア-場所 の名前で出る
 CLICK_STORES = {"amazon": "Amazon", "rakuten": "楽天", "yahoo": "Yahoo!", "event": "セール会場"}
 CLICK_PLACES = {"top": "トップ", "archive": "アーカイブ", "item": "商品ページ", "category": "カテゴリ", "drop": "値下がり欄",
-                "header": "ヘッダー", "hero": "トップ上部", "bar": "画面下ボタン", "salecard": "セール情報", "eventbar": "セール告知バー"}
+                "header": "ヘッダー", "hero": "トップ上部", "bar": "画面下ボタン", "salecard": "セール情報", "eventbar": "セール告知バー", "banner": "トップバナー"}
 SHOP_CLICK_KEYS = {"amz": "amazon", "rkt": "rakuten", "yahoo": "yahoo"}
 
 
@@ -1135,20 +1105,15 @@ def impulse_card(deal, idx, page_url, root):
 
 
 def section_head(icon, title, sub, root, tag=""):
-    tag_html = (f'<span class="inline-block text-xs font-bold text-orange-700 bg-orange-100 rounded-full px-3 py-1 mb-1.5">{tag}</span>'
-                if tag else "")
+    """セクション見出し。上に太線・下に細線を引いた中央寄せの見出しと、短い説明でそろえる"""
+    tag_html = f'<span class="block text-xs font-bold text-ink-soft mb-1">{tag}</span>' if tag else ""
     return f"""
-            <div class="mb-6">
-                <div class="flex items-center gap-3.5 md:gap-4">
-                    <span class="shrink-0 w-14 h-14 md:w-16 md:h-16 rounded-[1.25rem] bg-white shadow-soft ring-1 ring-orange-100 flex items-center justify-center">
-                        <img src="{root}img/icons/{icon}.svg" alt="" class="w-10 h-10 md:w-11 md:h-11">
-                    </span>
-                    <div class="min-w-0">
-                        {tag_html}
-                        <h2 class="text-[1.4rem] md:text-3xl font-extrabold text-ink leading-snug">{title}</h2>
-                    </div>
+            <div class="mb-6 md:mb-8">
+                <div class="max-w-xl mx-auto border-t-[3px] border-b border-orange-400 py-3.5 md:py-4 text-center">
+                    {tag_html}
+                    <h2 class="text-[1.3rem] md:text-[1.75rem] font-extrabold text-orange-600 leading-snug">{title}</h2>
                 </div>
-                <p class="text-sm md:text-base text-ink-soft mt-3 leading-relaxed">{sub}</p>
+                <p class="text-[13px] md:text-sm text-ink-soft text-center mt-3 leading-relaxed">{sub}</p>
             </div>"""
 
 
@@ -1460,12 +1425,102 @@ def json_ld(deals, page_url, page_label):
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 
-def stat_card(icon, label, value, root):
+CHEVRON_DOWN = '<svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0 text-orange-500" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>'
+CHEVRON_RIGHT = '<svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0 text-orange-500" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>'
+
+
+def banner_html(deals, events, page_dt, page_label, is_archive):
+    """ページ先頭の大きなバナー。いつ・何件・何のセール中かだけを大きな文字で見せる"""
+    live = None if is_archive else next((e for e in events if e["start"] <= NOW), None)
+    if live:
+        strip = (f'<a href="{html.escape(live["url"])}" target="_blank" rel="nofollow noopener sponsored" {click_attrs("event", "banner")} '
+                 f'class="block hover:underline underline-offset-4">{html.escape(live["name"])} 開催中'
+                 f'<span class="num block md:inline md:ml-2 text-xs md:text-xl whitespace-nowrap">〜{md_datetime(live["end"])}</span></a>')
+    else:
+        strip = "Amazon・楽天のお買い得ガジェット"
+    slot = "" if is_archive else f"{SLOT_LABELS[RUN_SLOT]}の更新"
+    head = f"{page_dt.year}年の" if is_archive else "今日の"
     return f"""
-                    <div class="bg-white rounded-2xl ring-1 ring-orange-100 shadow-sm p-2.5 md:p-4">
-                        <p class="flex items-center gap-1 md:gap-1.5 text-xs font-bold text-ink-soft whitespace-nowrap"><img src="{root}img/icons/{icon}.svg" alt="" class="w-4 h-4 md:w-6 md:h-6">{label}</p>
-                        <div class="num text-ink font-extrabold leading-tight mt-1.5">{value}</div>
-                    </div>"""
+        <div class="relative overflow-hidden rounded-2xl md:rounded-3xl bg-gradient-to-br from-orange-500 to-orange-600 text-white px-4 pt-4 pb-5 md:px-10 md:pt-6 md:pb-8 shadow-soft">
+            <div class="bg-white text-orange-600 text-center font-extrabold text-[15px] md:text-xl rounded-md md:rounded-lg py-1.5 md:py-2 px-3">{strip}</div>
+            <div class="flex items-center justify-center gap-2.5 md:gap-5 mt-4 md:mt-6">
+                <span class="shrink-0 w-14 h-14 md:w-24 md:h-24 rounded-full bg-white text-orange-600 flex flex-col items-center justify-center leading-none shadow">
+                    <span class="num text-2xl md:text-4xl font-extrabold">{page_dt.month}<small class="text-xs md:text-base">月</small></span>
+                    <span class="num text-sm md:text-xl font-extrabold">{page_dt.day}<small class="text-[10px] md:text-sm">日</small></span>
+                </span>
+                <span class="leading-none">
+                    <span class="block text-[13px] md:text-2xl font-extrabold whitespace-nowrap">{page_label} {slot}</span>
+                    <span class="block text-[1.65rem] md:text-[4.2rem] font-extrabold tracking-tight mt-1.5 md:mt-2 whitespace-nowrap">{head}お買い得</span>
+                </span>
+                <span class="shrink-0 text-center leading-none">
+                    <span class="num block text-[2.8rem] md:text-[6rem] font-extrabold">{len(deals)}</span>
+                    <span class="block text-lg md:text-3xl font-extrabold -mt-1">選</span>
+                </span>
+            </div>
+            <p class="text-[11px] md:text-xs text-white/90 mt-4 md:mt-5 leading-relaxed">※AIが楽天市場の売れ筋やガジェット系ニュースから選んでいます。価格・ポイントは変わることがあるため、購入前にリンク先でご確認ください。</p>
+        </div>"""
+
+
+def quick_nav_html(links):
+    """「見たいところから探す」ボタン。ページ内の移動は下向き、別ページへは右向きの矢印"""
+    buttons = "".join(
+        f'<a href="{href}" class="flex items-center justify-between gap-2 bg-white hover:bg-orange-50 border border-orange-300 rounded-lg px-3 md:px-4 py-3 '
+        f'text-[13px] md:text-sm font-bold text-ink leading-snug transition"><span>{html.escape(label)}</span>{CHEVRON_DOWN if href.startswith("#") else CHEVRON_RIGHT}</a>'
+        for label, href in links)
+    return f"""
+        <nav class="mt-7 md:mt-9" aria-label="ページ内の目次">
+            <h2 class="text-center text-lg md:text-xl font-extrabold text-orange-600">見たいところから探す</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3 mt-4">{buttons}</div>
+        </nav>"""
+
+
+def tile_card(deal, idx, root, rank=None):
+    """写真・商品名・価格・ストアボタンだけの小さな商品カード"""
+    place = "top" if root == "" else "archive"
+    name = html.escape(deal["product_name"])
+    detail = f'{root}{deal["item_page"]}' if deal.get("item_page") else ""
+    title = f'<a href="{detail}" class="hover:text-orange-600 hover:underline underline-offset-2">{name}</a>' if detail else name
+    thumb = thumbnail_html(deal, "w-full aspect-square", CARD_TONES[(idx - 1) % len(CARD_TONES)], root)
+    if detail:
+        thumb = f'<a href="{detail}" class="block" tabindex="-1" aria-hidden="true">{thumb}</a>'
+    rank_html = ""
+    if rank:
+        rank_html = (f'<span class="absolute top-1.5 left-1.5 z-10 min-w-[2.4rem] h-8 px-1.5 rounded-full bg-gradient-to-br {RANK_STYLES.get(rank, RANK_STYLES[4])} '
+                     f'text-[13px] font-extrabold flex items-center justify-center shadow ring-2 ring-white">{rank}位</span>')
+    price = ""
+    try:
+        if deal.get("price_yen"):
+            price = (f'<p class="mt-2 leading-none"><span class="block text-[11px] font-bold text-red-600">楽天参考価格</span>'
+                     f'<span class="num inline-block text-xl md:text-2xl font-extrabold text-red-600 mt-1">¥{int(deal["price_yen"]):,}</span></p>')
+    except (TypeError, ValueError):
+        price = ""
+    chips = ""
+    rate = point_rate_value(deal)
+    if rate >= 2:
+        chips += f'<span class="text-[11px] font-bold text-amber-800 bg-amber-50 ring-1 ring-amber-200 px-2 py-0.5 rounded-full">ポイント{rate:g}倍</span>'
+    if deal.get("price_drop"):
+        chips += f'<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 ring-1 ring-emerald-200 px-2 py-0.5 rounded-full">¥{deal["price_drop"]:,} 値下がり</span>'
+    if deal.get("record_low"):
+        chips += '<span class="text-[11px] font-bold text-white bg-emerald-600 px-2 py-0.5 rounded-full">記録中の最安</span>'
+    amz_url, rkt_url = build_affiliate_urls(deal["product_name"], deal.get("item_url", ""))
+    return f"""
+            <article id="deal-{idx}" class="card card-hover relative p-2.5 md:p-3.5 flex flex-col w-[44%] shrink-0 snap-start md:w-auto">
+                <div class="relative">{rank_html}{thumb}</div>
+                <h3 class="mt-2.5 text-[13px] md:text-[15px] font-extrabold text-ink leading-snug line-clamp-2">{title}</h3>
+                <p class="mt-1 text-xs md:text-[13px] font-bold text-orange-600 line-clamp-1">{html.escape(deal.get("catch_copy") or "")}</p>
+                {price}
+                {f'<div class="flex flex-wrap gap-1 mt-1.5">{chips}</div>' if chips else ""}
+                <div class="mt-auto pt-3 grid grid-cols-2 gap-1.5">
+                    <a href="{html.escape(amz_url)}" target="_blank" rel="nofollow noopener sponsored" class="shop shop-amz !min-h-[2.6rem] text-[13px]" title="Amazonで見る" {click_attrs("amazon", place)}><b>Amazon</b></a>
+                    <a href="{html.escape(rkt_url)}" target="_blank" rel="nofollow noopener sponsored" class="shop shop-rkt !min-h-[2.6rem] text-[13px]" title="楽天で見る" {click_attrs("rakuten", place)}><b>楽天</b></a>
+                </div>
+            </article>"""
+
+
+def tile_grid_cols(n):
+    """スマホでは横にスワイプして見る1列、PCでは同じ大きさのカードを並べる（3件のときだけ3列）"""
+    cols = "md:grid-cols-3" if n == 3 else "md:grid-cols-4"
+    return f"flex overflow-x-auto snap-x snap-mandatory scroll-px-4 no-scrollbar -mx-4 px-4 pt-1 pb-3 md:grid md:overflow-visible md:mx-0 md:px-0 md:pb-0 {cols}"
 
 
 def render_page(deals, history, page_date, root, page_url, events=(), groups=None, drops=()):
@@ -1476,32 +1531,22 @@ def render_page(deals, history, page_date, root, page_url, events=(), groups=Non
     main_deals = [d for d in deals if d["slot"] == "main"]
     impulse_deals = [d for d in deals if d["slot"] == "impulse"]
 
-    # 2位以下が3件なら3列、2件以下なら2列にして空きマスを作らない
-    ranking_cols = "md:grid-cols-2 lg:grid-cols-3" if len(main_deals) >= 4 else "md:grid-cols-2"
-    ranking_cards = ""
-    for rank, deal in enumerate(main_deals, 1):
-        ranking_cards += featured_card(deal, page_url, root) if rank == 1 else ranked_card(deal, rank, page_url, root)
-    impulse_cards = "".join(impulse_card(d, len(main_deals) + i, page_url, root) for i, d in enumerate(impulse_deals, 1))
-
-    hero_desktop, hero_mobile = hero_visual_html(deals, root)
-    picks = ""
-    for i, deal in enumerate(deals, 1):
-        picks += (f'<a href="#deal-{i}" class="shrink-0 max-w-[16rem] flex items-center gap-2 bg-white hover:bg-orange-50 ring-1 ring-orange-100 shadow-sm '
-                  f'rounded-full pl-1 pr-4 py-1 text-sm font-bold text-ink transition">'
-                  + (f'<img src="{html.escape(deal["image_url"])}" alt="" loading="lazy" class="w-9 h-9 shrink-0 rounded-full bg-white ring-1 ring-slate-100 object-contain p-0.5" '
-                     f'onerror="this.onerror=null;this.src=\'{root}img/items/{item_art(deal)}.svg\'">'
-                     if deal.get("image_url") else f'<img src="{root}img/items/{item_art(deal)}.svg" alt="" class="w-9 h-9 shrink-0 rounded-full bg-orange-50">')
-                  + f'<span class="truncate">{html.escape(deal["product_name"])}</span></a>')
+    rest = main_deals[1:]
+    ranking_cards = featured_card(main_deals[0], page_url, root) if main_deals else ""
+    rest_cards = "".join(tile_card(d, rank, root, rank) for rank, d in enumerate(rest, 2))
+    if rest_cards:
+        ranking_cards += f'\n            <div class="gap-2.5 md:gap-4 mt-4 md:mt-6 {tile_grid_cols(len(rest))}">{rest_cards}\n            </div>'
+    impulse_cards = "".join(tile_card(d, len(main_deals) + i, root) for i, d in enumerate(impulse_deals, 1))
 
     top_names = "、".join(d["product_name"] for d in main_deals[:3])
     description = (f"{page_label}更新｜{top_names}など、AIが厳選した今日のお買い得ガジェット{len(deals)}選。"
                    f"Amazon・楽天のセール情報とポイントアップ日もまとめてチェックできます。")
     if is_archive:
         title = f"【{page_dt.year}年{page_label}】お買い得ガジェット{len(deals)}選｜{SITE_NAME}"
-        h1 = f'{page_label}の<br><span class="marker">お買い得ガジェット</span>{len(deals)}選'
+        h1 = f"{page_dt.year}年{page_label}のお買い得ガジェット{len(deals)}選"
         lead = f"{page_dt.year}年{page_label}にAIが厳選したセール・値下げ情報のアーカイブです。価格やポイント倍率は変わっている可能性があるため、最新情報はトップページでご確認ください。"
         third_stat = ("calendar", "掲載日", md_date(page_dt), "")
-        crumbs = (f'<nav class="text-sm text-ink-soft mb-4" aria-label="パンくずリスト"><a href="{root}index.html" class="hover:text-orange-600 underline-offset-2 hover:underline">ホーム</a>'
+        crumbs = (f'<nav class="text-sm text-ink-soft mb-3" aria-label="パンくずリスト"><a href="{root}index.html" class="hover:text-orange-600 underline-offset-2 hover:underline">ホーム</a>'
                   f' › <a href="{root}index.html#archive" class="hover:text-orange-600 underline-offset-2 hover:underline">アーカイブ</a> › <span class="text-ink font-bold">{md_date(page_dt)}</span></nav>')
         archive_notice = f"""
         <div class="bg-amber-50 ring-1 ring-amber-200 text-amber-950 rounded-[1.5rem] p-4 md:p-5 flex flex-col md:flex-row md:items-center gap-3 justify-between">
@@ -1510,7 +1555,7 @@ def render_page(deals, history, page_date, root, page_url, events=(), groups=Non
         </div>"""
     else:
         title = f"【{md_date(page_dt)}更新】今日のお買い得ガジェット{len(deals)}選・セール情報｜{SITE_NAME}"
-        h1 = 'AIが選ぶ、今日の<br><span class="marker">お買い得ガジェット</span>'
+        h1 = "今日のお買い得ガジェット　AIがAmazon・楽天から毎日3回厳選"
         lead = "楽天市場の売れ筋やガジェット系ニュースから、AIがお買い得な商品を毎日3回ピックアップ。紹介した商品はその後も毎日価格をチェックし、値下がりや最安記録をひと目で確認できます。"
         third_stat = ("calendar", "次回更新", *next_update_text().split(" ", 1))
         crumbs = ""
@@ -1521,17 +1566,30 @@ def render_page(deals, history, page_date, root, page_url, events=(), groups=Non
         "text": f"【{md_date(page_dt)}】AIが厳選した今日のお買い得ガジェット{len(deals)}選 #ガジェット #セール情報",
         "url": page_url,
     })
-    stats = (stat_card("chart", "本日の厳選", f'<span class="text-2xl md:text-3xl">{len(deals)}</span><span class="text-sm ml-0.5">件</span>', root)
-             + stat_card("clock", "最終更新", f'<span class="block text-sm md:text-base">{md_date(NOW)}</span><span class="block text-sm md:text-base">{NOW.hour}:{NOW.minute:02d}</span>'
-                         f'<span class="block text-xs font-bold text-emerald-600" data-updated="{updated_iso}"></span>', root)
-             + stat_card(third_stat[0], third_stat[1], ''.join(f'<span class="block text-sm md:text-base">{v}</span>' for v in third_stat[2:] if v), root))
+    next_text = "" if is_archive else f'<span class="whitespace-nowrap">次回更新 {next_update_text()}</span>'
+    update_line = (f'<p class="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs md:text-sm font-bold text-ink-soft mt-3">'
+                   f'<span class="whitespace-nowrap">最終更新 {md_date(NOW)} {NOW.hour}:{NOW.minute:02d}'
+                   f'<span class="text-emerald-600 ml-1" data-updated="{updated_iso}"></span></span>{next_text}</p>')
+
+    nav_links = [("今日のランキング" if not is_archive else "ランキング", "#ranking")]
+    if impulse_deals:
+        nav_links.append(("ついで買い", "#impulse"))
+    if drops:
+        nav_links.append(("値下がりした商品", "#price-drop"))
+    nav_links.append(("開催中のセール", "#sale-info"))
+    tail = ([("すべてのカテゴリ", "#category")] if groups else []) + [("過去のアーカイブ", "#archive")]
+    if groups:
+        cats = sorted((c for c in CATEGORIES if groups.get(c["slug"])), key=lambda c: -len(groups[c["slug"]]))
+        room = max(0, 8 - len(nav_links) - len(tail))
+        nav_links += [(c["name"], f'{root}category/{c["slug"]}.html') for c in cats[:room]]
+    nav_links += tail
 
     impulse_section = ""
     if impulse_cards:
         impulse_section = f"""
-        <section id="impulse" class="scroll-mt-24 bg-[#f0f9f3] ring-1 ring-emerald-100 rounded-[2rem] px-3 py-6 md:p-8 -mx-2 md:mx-0">
+        <section id="impulse" class="scroll-mt-24">
             {section_head("cart", "ついで買いで、もう1品お得に", "送料無料ラインやポイントアップ条件にあと少し届かない時に。いつか必ず使う手頃な定番品です。", root)}
-            <div class="grid gap-5 md:grid-cols-2">{impulse_cards}
+            <div class="gap-2.5 md:gap-4 {tile_grid_cols(len(impulse_deals))}">{impulse_cards}
             </div>
         </section>"""
 
@@ -1570,44 +1628,20 @@ def render_page(deals, history, page_date, root, page_url, events=(), groups=Non
         </div>
     </header>
 
-    <section class="hero-bg relative overflow-hidden">
-        <div class="pattern absolute inset-0" aria-hidden="true"></div>
-        <div class="relative max-w-5xl mx-auto px-4 pt-7 pb-16 md:pt-12 md:pb-24 md:grid md:grid-cols-[1.15fr_.85fr] md:items-center md:gap-6">
-            <div class="min-w-0">
-                {crumbs}
-                <div class="inline-flex items-center gap-2 bg-white ring-1 ring-orange-100 shadow-sm rounded-full px-3.5 py-1.5 text-sm font-bold text-ink">
-                    <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span></span>
-                    毎日 朝・昼・夕方にAIが自動更新
-                </div>
-                <h1 class="mt-5 text-[1.85rem] md:text-5xl font-extrabold text-ink leading-[1.35] md:leading-[1.3]">{h1}</h1>
-                <p class="mt-4 text-ink-soft text-[15px] md:text-lg leading-relaxed">{lead}</p>
-                {hero_mobile}
-                <div class="grid grid-cols-3 gap-2 md:gap-3 mt-5 md:mt-7">{stats}
-                </div>
-                <div class="flex flex-col sm:flex-row gap-3 mt-6">
-                    <a href="#ranking" class="btn btn-main text-center font-extrabold px-6 py-3.5 rounded-full">{"この日" if is_archive else "今日"}のランキングを見る</a>
-                    <a href="{html.escape(AMAZON_SALE_URL)}" target="_blank" rel="nofollow noopener sponsored" {click_attrs("amazon", "hero")} class="text-center bg-white hover:bg-orange-50 ring-1 ring-orange-200 text-ink font-bold px-6 py-3.5 rounded-full shadow-sm transition">Amazonタイムセール会場 ↗</a>
-                </div>
-            </div>
-            <div class="hidden md:block">
-                {hero_desktop}
-            </div>
-            <div class="md:col-span-2 mt-7 md:mt-8">
-                <p class="text-sm font-bold text-ink mb-2.5">{"この日" if is_archive else "今日"}のピックアップ</p>
-                <div class="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 pb-1 md:mx-0 md:px-0 md:flex-wrap">{picks}</div>
-            </div>
-        </div>
-        <svg class="absolute bottom-0 inset-x-0 w-full h-10 md:h-16" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-            <path fill="#fffaf3" d="M0 56 C 240 100 480 100 720 64 S 1200 8 1440 44 V100 H0 Z"/>
-        </svg>
-    </section>
+    <div class="max-w-5xl mx-auto px-4 pt-4 md:pt-7">
+        {crumbs}
+        <h1 class="text-[15px] md:text-xl font-extrabold text-ink leading-snug mb-3 md:mb-4">{h1}</h1>
+        {banner_html(deals, events, page_dt, page_label, is_archive)}
+        {update_line}
+        {quick_nav_html(nav_links)}
+        <p class="text-[13px] md:text-sm text-ink-soft leading-relaxed mt-6">{lead}</p>
+    </div>
 
-    <main class="max-w-5xl mx-auto px-4 pt-6 pb-16 space-y-16 md:space-y-20">
+    <main class="max-w-5xl mx-auto px-4 pt-10 md:pt-14 pb-16 space-y-16 md:space-y-20">
         {archive_notice}
         <section id="ranking" class="scroll-mt-24">
-            {section_head("trophy", "注目ガジェット ランキング", "AIがお買い得度・注目度の高い順に並べました。価格・ポイントはボタンから各ストアで確認できます。", root, page_label)}
-            <div class="grid gap-5 md:gap-6 {ranking_cols}">{ranking_cards}
-            </div>
+            {section_head("trophy", "注目ガジェット ランキング", "AIがお買い得度・注目度の高い順に並べました。表示価格は楽天参考価格です。", root, page_label)}
+            {ranking_cards}
         </section>
         {impulse_section}
         {drop_section}
