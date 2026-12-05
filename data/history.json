@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-06",
+    "products": [
+      "Bluetooth6.0 ENC ワイヤレスイヤホン",
+      "AI搭載 2.08インチ スマートウォッチ",
+      "Mi Tune01 ワイヤレスイヤホン",
+      "AIRROBO P20 薄型ロボット掃除機",
+      "オシャモバ 5000mAh モバイルバッテリー",
+      "Anker USB-C ケーブル 1m 2本セット"
+    ]
+  },
+  {
     "date": "2026-12-05",
     "products": [
       "SONYセンサー搭載 ドライブレコーダー 前後カメラ 2K 1200万画素",
@@ -313,17 +324,6 @@
       "Logitech MX Anywhere 3 ワイヤレスマウス",
       "SanDisk microSDXC 64GB 140MB/s",
       "スマホスタンド 三脚 高評価"
-    ]
-  },
-  {
-    "date": "2026-11-06",
-    "products": [
-      "Anker Eufy Auto-Empty ロボット掃除機",
-      "Bluetooth6.0 ENCノイズキャンセリング イヤホン",
-      "AIRROBO P20 コンパクトロボット掃除機",
-      "AI機能搭載 2.08インチ スマートウォッチ",
-      "水想い ナチュラルミネラルウォーター 2L×9本",
-      "Anker USB-C ケーブル 1m 2本セット"
     ]
   }
 ]
