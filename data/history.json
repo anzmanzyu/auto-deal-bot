@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-07",
+    "products": [
+      "SONYセンサー搭載 前後2カメラドライブレコーダー",
+      "Pixio PX278WAVE 27インチ WQHDゲーミングモニター",
+      "TP-Link EasyMesh対応 高速WiFiルーター",
+      "24.5インチ 200Hzゲーミングモニター",
+      "Anker PowerCore 5000mAh モバイルバッテリー",
+      "アイリスオーヤマ 強炭酸水 500ml"
+    ]
+  },
+  {
     "date": "2026-12-06",
     "products": [
       "ロジクール MK295 ワイヤレスセット",
@@ -313,17 +324,6 @@
       "TECLAST P30T 10インチ Android タブレット",
       "アサヒ おいしい水 2L×9本",
       "スマホスタンド 2段 アーム型"
-    ]
-  },
-  {
-    "date": "2026-11-07",
-    "products": [
-      "ゲーミングモニター 24.5インチ 200Hz",
-      "モバイルゲーミングモニター 18.5インチ 100Hz",
-      "Anker PowerCore 10000mAh ポータブル充電器",
-      "Logitech MX Anywhere 3 ワイヤレスマウス",
-      "SanDisk microSDXC 64GB 140MB/s",
-      "スマホスタンド 三脚 高評価"
     ]
   }
 ]
