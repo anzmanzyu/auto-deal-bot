@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-08",
+    "products": [
+      "Logitech Signature M750 ワイヤレスマウス",
+      "JBL GO ESSENTIAL 2 Bluetoothスピーカー",
+      "Logitech MK235 ワイヤレスマウス＆キーボードセット",
+      "FUNLOGY Portable 防水スピーカー",
+      "Anker PowerCore 10000mAh モバイルバッテリー",
+      "Apple MFI認証 Lightning 充電ケーブル"
+    ]
+  },
+  {
     "date": "2026-12-07",
     "products": [
       "JBL TUNE770NC ワイヤレスヘッドホン",
@@ -313,17 +324,6 @@
       "ロジクール ワイヤレスキーボード K295GP",
       "microSDカード 128GB/256GB",
       "ミネラルウォーター 2L 9本セット"
-    ]
-  },
-  {
-    "date": "2026-11-08",
-    "products": [
-      "Anker Soundcore 3 Bluetooth スピーカー",
-      "Logitech M575SP ワイヤレスマウス",
-      "エルゴノミクス Bluetooth 静音マウス",
-      "TECLAST P30T 10インチ Android タブレット",
-      "アサヒ おいしい水 2L×9本",
-      "スマホスタンド 2段 アーム型"
     ]
   }
 ]
