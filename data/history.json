@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-09",
+    "products": [
+      "EDIFIER W820NB PLUS Gen2 ワイヤレスヘッドホン",
+      "JBL Wave Beam 2 ワイヤレスイヤホン",
+      "ポータブルSSD 512GB USB3.2 Gen2",
+      "ポータブルSSD 256GB USB3.2 Gen2",
+      "Anker USB-C ケーブル 1m 2本セット",
+      "パナソニック エボルタネオ 単3形 8本パック"
+    ]
+  },
+  {
     "date": "2026-12-08",
     "products": [
       "スマートウォッチ 進化版 Bluetooth通話",
@@ -313,17 +324,6 @@
       "15.6インチ ポータブルモニター",
       "SanDisk Ultra 32GB microSDカード",
       "Anker USB-C ケーブル 1m 2本セット"
-    ]
-  },
-  {
-    "date": "2026-11-09",
-    "products": [
-      "UGREEN ワイヤレスイヤーカフ イヤホン",
-      "EDIFIER W820NB PLUS Gen2 ワイヤレスヘッドホン",
-      "Shokz OpenMove 骨伝導イヤホン",
-      "ロジクール ワイヤレスキーボード K295GP",
-      "microSDカード 128GB/256GB",
-      "ミネラルウォーター 2L 9本セット"
     ]
   }
 ]
