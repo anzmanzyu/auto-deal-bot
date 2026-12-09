@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-10",
+    "products": [
+      "Mi Tune05 ワイヤレスイヤホン",
+      "Bluetooth 6.0 折り畳みワイヤレスイヤホン",
+      "キッズスマートウォッチ 32GB",
+      "超軽量ワイヤレス集音器",
+      "6800mAh 薄型モバイルバッテリー",
+      "PD 15-100W タイプC急速ケーブル"
+    ]
+  },
+  {
     "date": "2026-12-09",
     "products": [
       "バッファロー WiFi6 ルーター (3年保証)",
@@ -313,17 +324,6 @@
       "Anker PowerCore 10000mAh ポータブルバッテリー",
       "32GB microSDカード アダプター付",
       "ミネラルウォーター 2L×9本"
-    ]
-  },
-  {
-    "date": "2026-11-10",
-    "products": [
-      "Huawei Band 11 Aluminum Edition",
-      "AIRROBO P30 G60 ロボット掃除機",
-      "Primo レディーススマートウォッチ",
-      "15.6インチ ポータブルモニター",
-      "SanDisk Ultra 32GB microSDカード",
-      "Anker USB-C ケーブル 1m 2本セット"
     ]
   }
 ]
