@@ -336,6 +336,12 @@
     "price": 3580,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 3580,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Bluetooth6.0 ENC ワイヤレスイヤホン",
@@ -348,7 +354,7 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/r1-shop/cabinet/10018776/10165018/14328123/g16-2880.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/r1-shop/ejg16d/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "last_seen": "2026-12-06 01:18",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "r1-shop:10000080",
   "item_name": "「スーパーSALE・クーポン利用で2,880円」「楽天1位」ワイヤレスイヤホン Bluetooth6.0 ENCノイズキャンセリンク 瞬間接続 bluetooth イヤホン ワイヤレス 低遅延 左右分離型 マイク付き 軽型 ブルートゥース イヤホン 両耳通話 片耳 IPX7防水 iPhone/Android適用 2026",
   "review_count": 8051,
@@ -1363,6 +1369,12 @@
     "price": 1580,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1580,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Anker PowerCore 10000mAh モバイルバッテリー",
@@ -1375,7 +1387,7 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/gracevally/cabinet/09355683/14346420/xpb1-1394.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/gracevally/grace-xpb/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "last_seen": "2026-12-08 05:43",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "gracevally:10000026",
   "item_name": "★SS限定【iPhone18シリーズ対応】＼スマホ1位★10%OFF&P2倍→1,394円／モバイルバッテリー iPhone Android 軽量 小型 MFi認証品 LED残量表示 5000mAh Lightning/Type-cコネクター内蔵 PD10.5W急速充電 残量表示 iPhone18/17/16/15/14/13/12/11/8/SE/Pro/iPad全機種対応",
   "review_count": 31838,
@@ -2700,21 +2712,28 @@
     "price": 1690,
     "point": 2,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1690,
+    "point": 2
    }
   ],
-  "product_name": "超軽量 大容量 モバイルバッテリー",
+  "product_name": "Anker PowerCore 10000mAh モバイルバッテリー",
   "category": "ガジェット",
   "slot": "impulse",
   "badge": "🛒 ついで買い定番",
-  "catch_copy": "ポケットに収まるパワー",
-  "deal_reason": "・コンパクトサイズで持ち運び楽々\n・大容量でスマホも長時間使用可\n・PSE認証取得で安全安心",
-  "score": 84,
+  "catch_copy": "軽量で長持ちバッテリー",
+  "deal_reason": "・コンパクトサイズで持ち運び楽々\n・高速充電で時間短縮\n・大容量で外出先も安心",
+  "score": 92,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/case-by-case/cabinet/08655288/09616085/12363017/imgrc0093368206.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/case-by-case/3017/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
-  "last_seen": "2026-10-16 22:40",
-  "last_checked": "2026-12-10 07:22",
+  "last_seen": "2026-12-11 00:24",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "case-by-case:10002035",
-  "item_name": "P倍倍★1位6冠 正規品 モバイルバッテリー 超マット加工 PSE認証【200円offクーポン2個目に使える】大容量 小型 軽量 ミニ iPhone 急速充電 タイプc ケーブル ケーブル内蔵 Android Type-c ライトニング アイフォン アンドロイド 充電器 急速 急速充電器 5000/10000mAh"
+  "item_name": "P倍倍★1位6冠 正規品 モバイルバッテリー 超マット加工 PSE認証【200円offクーポン2個目に使える】大容量 小型 軽量 ミニ iPhone 急速充電 タイプc ケーブル ケーブル内蔵 Android Type-c ライトニング アイフォン アンドロイド 充電器 急速 急速充電器 5000/10000mAh",
+  "review_count": 30069,
+  "review_average": 4.43
  },
  "0d17ac703e": {
   "records": [
@@ -3031,6 +3050,12 @@
     "t": "2026-12-10 07:22",
     "price": 1000,
     "point": 3
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1000,
+    "point": 3,
+    "via": "track"
    }
   ],
   "product_name": "PD 15-100W タイプC急速ケーブル",
@@ -3045,7 +3070,7 @@
   "last_seen": "2026-12-10 07:22",
   "review_count": 15530,
   "review_average": 4.55,
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "case-by-case:10002065",
   "item_name": "楽天1位P3倍【2本目半額】最新チップ 急速 PD 15-100w タイプc 充電 ケーブル iphone 急速 充電器 タイプcケーブル usb type-c ケーブル Lightning ライトニングケーブル usb-c 急速充電 コード 充電コード usbケーブル アイフォンケーブル usbc iPhone18 1m 2m 充電器iPhone"
  },
@@ -3719,6 +3744,12 @@
     "price": 18700,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 18700,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "JBL LIVE BUDS3 ワイヤレスイヤホン",
@@ -3731,9 +3762,9 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/jblstore/cabinet/event/2612ss_thumb/th_livebuds3_2612ss.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/jblstore/live-buds3/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "last_seen": "2026-12-06 10:41",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "jblstore:10000187",
-  "item_name": "★エントリー10倍＆38％OFF クーポン＼楽天1位／【公式限定】JBL ワイヤレスイヤホン LIVE BUDS3 | イヤホン Bluetooth 5.3 ノイズキャンセリング 液晶付き タッチパネル 画面 LDAC ハイレゾ マルチポイント接続 ANC 外音取り込み IP55防水防塵 最大40時間再生",
+  "item_name": "★まもなく終了エントリー10倍＆38％OFF クーポン＼楽天1位／【公式限定】JBL ワイヤレスイヤホン LIVE BUDS3 | イヤホン Bluetooth 5.3 ノイズキャンセリング 液晶付き タッチパネル 画面 LDAC ハイレゾ マルチポイント接続 ANC 外音取り込み IP55防水防塵 最大40時間再生",
   "review_count": 645,
   "review_average": 4.66
  },
@@ -5777,6 +5808,12 @@
     "price": 1490,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1490,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "iPhone 20W 急速充電器",
@@ -5789,7 +5826,7 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/liberesta/cabinet/10036473/10036487/z.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/liberesta/pd20/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "last_seen": "2026-10-18 08:55",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "liberesta:10000082",
   "item_name": "【楽天スーパーSALE】「楽天1位」iPhone 急速充電器 20W ACアダプター iphone16 Quick Charge 3.0 iPhone 充電器 2ポート usb-a type-c タイプc対応 USB充電器 スマホ充電器 携帯充電器 ミニ充電器 軽量 コンセント 3A出力 アイフォン/アンドロイド対応 2026"
  },
@@ -6286,22 +6323,27 @@
     "price": 17999,
     "point": 2,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 17999,
+    "point": 2
    }
   ],
-  "product_name": "240Hz 23.8インチ ゲーミングモニター",
+  "product_name": "240Hzゲーミングモニター 23.8インチ",
   "category": "ガジェット",
   "slot": "main",
-  "badge": "📉 前回より値下がり",
-  "catch_copy": "滑らかな240Hz体感",
-  "deal_reason": "・240Hzで滑らかに動く・ゲームに最適な応答速度・デザインもシンプルで映える",
-  "score": 94,
+  "badge": "⭐ 高評価の人気品",
+  "catch_copy": "滑らか動きで臨場感UP",
+  "deal_reason": "・高速リフレッシュで残像なし\n・フルHDで鮮やか映像\n・ゲームに最適な応答速度",
+  "score": 95,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/qifeng/cabinet/12866454/12866455/imgrc0145076725.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/qifeng/hg-238h/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
-  "last_seen": "2026-12-05 18:06",
-  "last_checked": "2026-12-09 21:47",
+  "last_seen": "2026-12-11 00:24",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "qifeng:10000074",
   "item_name": "【3+2年保証・240Hzの速さを体感せよ】黒/白 ゲーミングモニター 240Hz VRR対応 モニター 23.8インチ FHD 1080p 非光沢 IPSパネル pcモニター 1ms応答 240 / 200 / 180 / 120 / 100 / 60Hz対応 狭額縁 パソコンモニター 24インチ Switch/PS4/5/Xbox/DVD/ゲーム機 cocopar",
-  "review_count": 1229,
+  "review_count": 1233,
   "review_average": 4.73
  },
  "7e56692148": {
@@ -6947,19 +6989,24 @@
     "price": 7793,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 7793,
+    "point": 1
    }
   ],
-  "product_name": "SONYセンサー搭載 ドライブレコーダー 前後カメラ 2K 1200万画素",
-  "category": "ガジェット",
+  "product_name": "SONYセンサー搭載ドライブレコーダー 10MP",
+  "category": "日用品・家電",
   "slot": "main",
   "badge": "🔥 本日の目玉",
   "catch_copy": "高画質で安心ドライブ",
-  "deal_reason": "・前後カメラで死角なし・2K映像がくっきり・設置が簡単で安心",
-  "score": 95,
+  "deal_reason": "・10MPセンサーで鮮明映像\n・駐車監視で安心保護\n・コンパクト設計で取り付け簡単",
+  "score": 90,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/kimiplus/cabinet/08514256/08514257/compass1783063984.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/kimiplus/ad-886-ss/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
-  "last_seen": "2026-12-05 18:06",
-  "last_checked": "2026-12-09 21:47",
+  "last_seen": "2026-12-11 00:24",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "kimiplus:10000071",
   "item_name": "★楽天1位 ドライブレコーダー ミラー型 前後カメラ ドラレコ 駐車 監視 1296P高画質 2K 1200万画素 SONYセンサー 10インチ タッチパネル ドラレコ 170度広角視野 HDR 赤外線暗視 24時間駐車監視 ループ録画 動体検知 衝撃録画 Gセンサー 録音機能 1年保証 デジタルミラー",
   "review_count": 828,
@@ -7224,6 +7271,12 @@
     "price": 16998,
     "point": 2,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 16998,
+    "point": 2,
+    "via": "track"
    }
   ],
   "product_name": "27インチ 144Hz 1ms 応答 ゲーミングモニター",
@@ -7236,7 +7289,7 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/qifeng/cabinet/10249172/10249174/imgrc0100153303.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/qifeng/yc-27/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "last_seen": "2026-12-05 18:06",
-  "last_checked": "2026-12-09 21:47",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "qifeng:10000075",
   "item_name": "★180Hz/165Hz/144Hz /100Hz★ モニター 27インチ 1080P フルHD ゲーミングモニター 1ms応答 2mm狭額縁 8mm薄型 pcモニター パソコン モニター VA非光沢 角度調整 VESA スピーカー cocopar HG-27",
   "review_count": 914,
@@ -7569,6 +7622,12 @@
     "price": 1900,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1900,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "32GB microSDカード アダプター付",
@@ -7581,7 +7640,7 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/bonz/cabinet/03957598/micro32_main02.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/bonz/377-00038-micro/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "last_seen": "2026-11-11 16:45",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "bonz:10033080",
   "item_name": "マイクロSDカード 32GB アダプター付き ノーブランド microSDHC class10",
   "review_count": 8322,
@@ -7887,6 +7946,12 @@
     "price": 1580,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1580,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "ミニハンディ扇風機",
@@ -7899,7 +7964,7 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/aidort/cabinet/1800-1849/1825-zhu.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/aidort/slub-598a2/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "last_seen": "2026-10-18 21:54",
-  "last_checked": "2026-12-09 21:47",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "aidort:10000722",
   "item_name": "卓上扇風機 ミニ扇風機 首掛けファン ストラップ付き ハンディファン 薄型 オフィスファン 静音強風 コンパクト 省スペース ミニ スマホスタンド機能 2026年最新作 Type-C充電 7枚羽根 風量5段階 バッテリー容量3000mAh 両手解放 熱中症対策【PL保険加入済み製品・安心】"
  },
@@ -8135,25 +8200,28 @@
     "price": 30999,
     "point": 2,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 30998,
+    "point": 2
    }
   ],
-  "product_name": "ゲーミングモニター 27インチ WQHD 260Hz",
-  "category": "ガジェット・家電",
+  "product_name": "2K 260Hzゲーミングモニター 27インチ",
+  "category": "ガジェット",
   "slot": "main",
   "badge": "📉 前回より値下がり",
-  "catch_copy": "超滑らか260Hzで快適",
-  "deal_reason": "・高リフレッシュでFPSがスムーズ\n・WQHD解像度で細部まで鮮明\n・色再現率が高く映像が美しい",
-  "score": 95,
+  "catch_copy": "圧倒的解像度と超高速",
+  "deal_reason": "・2560×1440で細部まで鮮明\n・260Hzで超滑らか映像\n・IPSで広視野角確保",
+  "score": 93,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/qifeng/cabinet/13169327/13169329/111.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/qifeng/hg-4k27/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
-  "last_seen": "2026-11-05 09:54",
-  "last_checked": "2026-11-29 01:07",
+  "last_seen": "2026-12-11 00:24",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "qifeng:10000116",
   "item_name": "＼新着！2K 260Hz・別次元／ゲーミングモニター 27インチ WQHD (2560x1440) 260Hz 240Hz モニター IPS非光沢 95%DCI-P3 400nits輝度 pcモニター 2k 1ms応答 PS5/Switch/Mac/PC対応 FreeSync/HDR/スピーカー搭載/画面回転/高さ調整 サブモニター",
-  "review_count": 467,
-  "review_average": 4.7,
-  "track_miss": 4,
-  "track_off": true
+  "review_count": 468,
+  "review_average": 4.71
  },
  "f531a8f8a4": {
   "records": [
@@ -8455,6 +8523,12 @@
     "price": 19780,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 19780,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "ドライブレコーダー 前後2カメラ 4K",
@@ -8467,7 +8541,7 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/yumenomori/cabinet/09856724/h36yh10980.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/yumenomori/b1h36dhe/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "last_seen": "2026-10-18 23:49",
-  "last_checked": "2026-12-09 21:47",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "yumenomori:10000232",
   "item_name": "3連冠【COUPONで10,980円〜・SS限定】 ドライブレコーダー ミラー型 前後 2カメラ 4K画質王 GPS追跡 400,000台＋累計販売 4K UHD 800万画素 SONYセンサー WDR タッチパネル式 ドラレコ アプリ連携 GPS 24時間駐車監視 170°広角 ループ録画 衝撃録画 常時録画 動体検知"
  },
@@ -9126,6 +9200,12 @@
     "price": 2280,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 2280,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "SanDisk 64GB microSDXC カード",
@@ -9138,7 +9218,7 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/bonz/cabinet/03957598/micro64_main02.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/bonz/10033097/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "last_seen": "2026-11-14 16:37",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "bonz:10033097",
   "item_name": "マイクロSDカード 64GB アダプター付き ノーブランド microSDXC class10 UHS-I",
   "review_count": 3086,
@@ -9466,6 +9546,12 @@
     "price": 2380,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 2380,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "スマホ スタンド",
@@ -9478,7 +9564,7 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/ioroi/cabinet/08743967/08743968/xxkjzjcqths-01i.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/ioroi/10000230/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "last_seen": "2026-12-08 20:53",
-  "last_checked": "2026-12-09 21:47",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "ioroi:10000230",
   "item_name": "スマホ スタンド 【楽天1位・4冠獲得】 スタンド 寝ながら スマホ スタンド アーム スマホスタンド スマホホルダー アームスタンド 2段調節 スマートフォンスタンド iphone スタンド ベッド xperia arrows galaxy android クリップ おしゃれ ベッド 携帯スタンド AKEIE",
   "review_count": 2941,
@@ -10131,6 +10217,12 @@
     "price": 3980,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 3980,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "QS16 Pro 10周年特別版 スマートウォッチ",
@@ -10143,7 +10235,7 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/smahoservice/cabinet/w/w301984/w301984-02.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/smahoservice/w301984-1/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "last_seen": "2026-10-31 08:48",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "smahoservice:10003769",
   "item_name": "【楽天1位】10周年特別版 スマートウォッチ QS16 Pro Bluetooth通話 24時間健康管理 レディース腕時計 1.9/1.85インチ大画面 3ATM/IP68防水 300mah 運動モード 消費カロリー 心拍数 歩数計 着信通知 睡眠モード 天気予報 音楽コントロール",
   "review_count": 2116,
@@ -12149,6 +12241,12 @@
     "price": 1429,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1429,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "OZA SODA 炭酸水 500ml",
@@ -12161,9 +12259,9 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/lifedrinkcompany/cabinet/08451052/14190800/ume24_1119.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/lifedrinkcompany/zaosoda-500/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "last_seen": "2026-11-21 01:05",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "lifedrinkcompany:10000004",
-  "item_name": "【12/10限定！店内全品10％OFFクーポン】炭酸水 500ml 24本 送料無料※一部地域除く 強炭酸 炭酸 無糖 OZA SODA プレーン レモン ピンクグレープフルーツ ライム ラベルレス 割り材 箱買い まとめ買い ライフドリンクカンパニー LIFEDRINK　ZAO SODA",
+  "item_name": "【15%OFFクーポンあり※12/11 1:59まで】炭酸水 500ml 24本 送料無料※一部地域除く 強炭酸 炭酸 無糖 OZA SODA プレーン レモン ピンクグレープフルーツ ライム ラベルレス 割り材 箱買い まとめ買い ライフドリンクカンパニー LIFEDRINK　ZAO SODA",
   "review_count": 53171,
   "review_average": 4.68
  },
@@ -12479,6 +12577,12 @@
     "price": 34800,
     "point": 5,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 34800,
+    "point": 5,
+    "via": "track"
    }
   ],
   "product_name": "WINTEN 15.6インチ モバイルモニター",
@@ -12491,7 +12595,7 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/win10/cabinet/monitor/156ltf_sam2025.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/win10/5581/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "last_seen": "2026-10-19 00:19",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "win10:10009706",
   "item_name": "【SSセール P5倍】WINTEN モバイルモニター 15.6インチ タッチ機能 ゲーミング パソコン 高画質 フルHD 1080P 1年保証 タッチパネル PC ゲーム パソコンモニタ モバイルディスプレイ グレア 液晶 IPSパネル スピーカー搭載 タイプC HDMI ビジネス WT-156LTF-BK"
  },
@@ -12831,6 +12935,12 @@
     "price": 2980,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 2980,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "超安価 ワイヤレスイヤホン",
@@ -12843,7 +12953,7 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/rainbowshoji/cabinet/coupon/imgrc0088150958.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/rainbowshoji/s15/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "last_seen": "2026-10-19 00:19",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "rainbowshoji:10002211",
   "item_name": "【クーポンで1,980円】 ＼楽天1位／ イヤホン ワイヤレスイヤホン 液晶イヤホン タッチパネル ANC対応 小型 bluetooth Hi-Fi イヤホン BlueTooth ワイヤレス タッチパネルイヤホン ノイズキャンセリング タッチスクリーン コンパクト Bluetooth6.0 軽量 イヤホン"
  },
@@ -13487,6 +13597,12 @@
     "price": 2370,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 2370,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "OZA 無糖炭酸水 500ml 48本",
@@ -13499,9 +13615,9 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/lifedrinkcompany/cabinet/item-soda/ozasoda/proper/oza48_peach.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/lifedrinkcompany/zaosoda-500-48/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "last_seen": "2026-10-19 00:19",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "lifedrinkcompany:10000022",
-  "item_name": "【12/10限定！店内全品10％OFFクーポン】炭酸水 500ml 48本 (24本×2ケース) 送料無料※一部地域除く 強炭酸 炭酸 無糖 OZA SODA プレーン レモン ピンクグレープフルーツ ライム 割り材 箱買い まとめ買い ライフドリンクカンパニー LIFEDRINK ZAO SODA"
+  "item_name": "【SALE2,370円〜※12/11 10:59まで】炭酸水 500ml 48本 (24本×2ケース) 送料無料※一部地域除く 強炭酸 炭酸 無糖 OZA SODA プレーン レモン ピンクグレープフルーツ ライム 割り材 箱買い まとめ買い ライフドリンクカンパニー LIFEDRINK ZAO SODA"
  },
  "8fefac7e9e": {
   "records": [
@@ -13990,7 +14106,7 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/a3/a3955_normal.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/anker/a3955/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "last_seen": "2026-11-12 10:54",
-  "last_checked": "2026-12-09 21:47",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "anker:10001894",
   "item_name": "Anker Soundcore P40i (Bluetooth 5.3) 【完全ワイヤレスイヤホン/ウルトラノイズキャンセリング 2.0 / マルチポイント接続 / 最大60時間再生 / PSE技術基準適合】",
   "staple": true,
@@ -14302,6 +14418,12 @@
     "price": 69800,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 69800,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "DEEBOT N20 PRO PLUS ロボット掃除機",
@@ -14314,7 +14436,7 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/store-ecovacs-japan/cabinet/campaign/261023/dkx55-12ee.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/store-ecovacs-japan/dkx55-12ee/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "last_seen": "2026-10-25 21:32",
-  "last_checked": "2026-12-09 21:47",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "store-ecovacs-japan:10000405",
   "item_name": "【クーポン利用で28,800円！11/19〜12/15】ロボット掃除機 DEEBOT N20 PRO PLUS エコバックス ECOVACS 吸引 水拭き メーカー保証最大24ヶ月 ecovacs 掃除機 自動掃除機 掃除ロボット ディーボット ロボット掃除機 2025 高性能 お掃除ロボット エコバッグス 母の日",
   "review_count": 2299,
@@ -14857,6 +14979,12 @@
     "price": 2980,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 2980,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "モバイルバッテリー 20800mAh 4本ケーブル付",
@@ -14869,7 +14997,7 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/hitidear/cabinet/10065696/10914652/q8---2180.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/hitidear/q8-1/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "last_seen": "2026-11-18 01:51",
-  "last_checked": "2026-12-09 21:47",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "hitidear:10000115",
   "item_name": "【クーポンで最安1980円】「年間ランキング受賞」「楽天1位」モバイルバッテリー 半固体電池 大容量 20800mAh 4本ケーブル内蔵 燃えにくい 準固体電池 超軽量 小型 ワイヤレス充電 6台同時充電 3way蓄電 MFi認証 持ち運び便利 残量表示 iPhone/iPad/Android対応",
   "review_count": 9077,
@@ -16074,6 +16202,12 @@
     "price": 4980,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 4980,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Mi Tune05 ワイヤレスイヤホン",
@@ -16088,7 +16222,7 @@
   "review_count": 2332,
   "review_average": 4.3,
   "last_seen": "2026-11-21 10:31",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "milink-inc:10000210",
   "item_name": "【スポーツ型 耳掛け式 】Mi Tune05 ワイヤレスイヤホン bluetooth 5.4 イヤホン 耳掛け ENC ノイズキャンセリング 完全 ワイヤレス ブルートゥース イヤホン 耳かけ 落下防止 両耳 片耳 高音質 マイク付き 長時間 通話 防水 スポーツ ランニング iPhone Android"
  },
@@ -16716,6 +16850,12 @@
     "price": 2040,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 2040,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Ennice 20000mAh モバイルバッテリー",
@@ -16730,7 +16870,7 @@
   "review_count": 7614,
   "review_average": 4.52,
   "last_seen": "2026-10-19 10:44",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "dasimon:10000004",
   "item_name": "＼SS限定 85%OFF★15%OFFクーポンで1,734円！／【雑誌掲載】Ennice モバイルバッテリー 20000mAh 軽量 小型 大容量 iPhone18 出張/停電/防災 【2026業界最新極薄登場&急速充電】Type-C出力/入力ポート持ち運び 5台同時充電 PSE認証済 iPhone&Android/空調服/扇風機に対応"
  },
@@ -17279,6 +17419,12 @@
     "price": 3880,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 3880,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "QS16 Pro限定版 スマートウォッチ",
@@ -17293,7 +17439,7 @@
   "review_count": 1881,
   "review_average": 4.38,
   "last_seen": "2026-10-19 10:54",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "smahoservice:10003822",
   "item_name": "ラッピング無料【QS16 Pro限定版】スマートウォッチ レディース 通話機能 24時間健康管理 薄型腕時計 1.9インチ大画面 SOS機能 ip68防水 運動モード 消費カロリー 心拍数 歩数計 着信通知 睡眠測定 音楽コントロール 腕上げ点灯 男女兼用 iPhone Android Line通知 日本語対応"
  },
@@ -17623,6 +17769,12 @@
     "price": 3600,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 3600,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "AI搭載 2.08インチ スマートウォッチ",
@@ -17637,7 +17789,7 @@
   "review_count": 2017,
   "review_average": 4.44,
   "last_seen": "2026-12-06 01:18",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "daiwasangyou:10000345",
   "item_name": "【クーポンで1,980円！スーパーSALE限定】 スマートウォッチ AI機能搭載 楽天1位 2.08インチ超大画面＆Bluetooth6.0 進化版 通話機能 レディース メンズ 腕時計 健康管理 心拍数 24時間測定 ランニング ランニングウォッチ iPhone対応 android対応 ギフト 父の日 新生活"
  },
@@ -17923,6 +18075,12 @@
     "price": 49800,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 49800,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Roomba Plus 405 Combo",
@@ -17937,7 +18095,7 @@
   "review_count": 1428,
   "review_average": 4.45,
   "last_seen": "2026-10-19 10:54",
-  "last_checked": "2026-12-09 21:47",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "irobotstore:10000557",
   "item_name": "【 12/11 1:59まで 49%OFF + 先着クーポン配布中 】 公式 Roomba Plus 405 Combo + AutoWash ルンバ オンライン限定 アイロボット ロボット掃除機 お掃除ロボ 水拭き 床拭き 拭き掃除 自動ゴミ収集 高性能 iRobot 日本 国内 正規品 メーカー保証 延長保証 送料無料"
  },
@@ -18253,6 +18411,12 @@
     "price": 980,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 980,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "シリコン iPhone 充電ケーブル",
@@ -18267,7 +18431,7 @@
   "review_count": 1499,
   "review_average": 4.6,
   "last_seen": "2026-10-19 10:54",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "smartphonecase:10005517",
   "item_name": "100円クーポン配布 【2本目半額・3本目99％OFF】 充電ケーブル iphone 充電 ケーブル iPhoneケーブル タイプc cタイプケーブル シリコン C to C type-c 急速 type-c 1m 2m iPhone17 usb-c アンドロイド Android 充電器 タイプcケーブル iphone16 iPhone17e"
  },
@@ -18895,6 +19059,12 @@
     "price": 4980,
     "point": 5,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 4980,
+    "point": 5,
+    "via": "track"
    }
   ],
   "product_name": "CLASSIC スマートウォッチ レディース",
@@ -18909,7 +19079,7 @@
   "review_count": 1842,
   "review_average": 4.39,
   "last_seen": "2026-10-19 10:55",
-  "last_checked": "2026-12-09 21:47",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "unboxroom:10000086",
   "item_name": "スマートウォッチ レディース 通話機能搭載 CLASSIC iPhone Android LINE通知 日本語 生活防水 腕時計 メンズ ラッピング無料 ギフト プレゼント"
  },
@@ -19225,6 +19395,12 @@
     "price": 8980,
     "point": 5,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 8980,
+    "point": 5,
+    "via": "track"
    }
   ],
   "product_name": "Rotondo2 スマートウォッチ AMOLED",
@@ -19239,7 +19415,7 @@
   "review_count": 1694,
   "review_average": 4.28,
   "last_seen": "2026-10-19 10:55",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "unboxroom:10000128",
   "item_name": "スマートウォッチ レディース メンズ 小さめ 常時表示 AMOLED搭載 Rotondo2 iPhone Android LINE通知 日本語 生活防水 腕時計 ラッピング無料 ギフト プレゼント"
  },
@@ -19885,6 +20061,12 @@
     "price": 1528,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1528,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "LDC 炭酸水 500ml 24本",
@@ -19899,7 +20081,7 @@
   "review_count": 4200,
   "review_average": 4.76,
   "last_seen": "2026-12-04 05:33",
-  "last_checked": "2026-12-09 21:47",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "jyonetsubatake:10000152",
   "item_name": "＼P2倍★高評価★4.7以上／ 炭酸水 500ml 24本/48本 ペットボトル プレーン 24本入 1箱/2箱 LDC 国産 山形産 やさしい水の炭酸水 ケース まとめ買い ソーダ ハイボール 割材"
  },
@@ -20566,6 +20748,12 @@
     "price": 8980,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 8980,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "EDIFIER W820NB PLUS Gen2 ワイヤレスヘッドホン",
@@ -20580,7 +20768,7 @@
   "review_count": 1013,
   "review_average": 4.6,
   "last_seen": "2026-12-09 04:28",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "edifier-2022:10000021",
   "item_name": "【クーポンで6,286円】EDIFIER W820NB PLUS Gen2 ワイヤレスヘッドホン Bluetooth 6.1 ノイズキャンセリング Hi-Res LDAC対応 最大88時間再生 マルチポイント接続 折りたたみ式 マイク付き 無線 軽量 オーバーイヤー ヘッドフォン PC スマホ iPhone Android テレビ かわいい"
  },
@@ -20905,6 +21093,12 @@
     "price": 11880,
     "point": 10,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 11880,
+    "point": 10,
+    "via": "track"
    }
   ],
   "product_name": "Shokz OpenMove 骨伝導イヤホン",
@@ -20919,9 +21113,9 @@
   "review_count": 979,
   "review_average": 4.51,
   "last_seen": "2026-12-08 20:53",
-  "last_checked": "2026-12-09 21:47",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "aftershokz-official:10000007",
-  "item_name": "【公式】Shokz OpenMove ショックス 骨伝導イヤホン ワイヤレスヘッドホン 耳を塞がない ノイズキャンセリングイヤホン 防水 Bluetooth5.1 スレートグレー アルパインホワイト 24ヶ月保証 送料無料 公式ストア"
+  "item_name": "【12/10限定★抽選で最大100%ポイントバック！】Shokz OpenMove ショックス 骨伝導イヤホン ワイヤレスヘッドホン 耳を塞がない ノイズキャンセリングイヤホン 防水 Bluetooth5.1 スレートグレー アルパインホワイト 24ヶ月保証 送料無料 公式ストア"
  },
  "69eb0c34da": {
   "records": [
@@ -22240,6 +22434,12 @@
     "price": 29800,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 29800,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Transcend 512GB スティックSSD",
@@ -22254,7 +22454,7 @@
   "review_count": 42,
   "review_average": 4.83,
   "last_seen": "2026-10-19 22:03",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "esupply:10098992",
   "item_name": "【最大1500円OFFクーポン配布中】スティックSSD 512GB Transcend ESD310C ポータブルSSD 外付けSSD デュアルコネクタ TS512GESD310C"
  },
@@ -23580,6 +23780,12 @@
     "price": 1200,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1200,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "急速充電ケーブルセット 20W",
@@ -23594,7 +23800,7 @@
   "review_count": 4128,
   "review_average": 4.6,
   "last_seen": "2026-10-19 22:03",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "asukapainting:10000005",
   "item_name": "【スーパーSALE限定価格 】「楽天1位★2点セット」「30分で60％まで充電」充電器 iphone ケーブルセット 30分で60％まで充電 急速充電器 android タイプc type-C 電源アダプター PD充電器 スマホ 充電器 ipad 充電器 軽量 小型 コンセント MFi/PSE認証 多種機対応"
  },
@@ -24823,6 +25029,12 @@
     "price": 3980,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 3980,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "ワイヤレス折りたたみキーボード",
@@ -24837,7 +25049,7 @@
   "review_count": 391,
   "review_average": 4.43,
   "last_seen": "2026-10-19 22:29",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "ezone:10000222",
   "item_name": "【楽天1位】ワイヤレス キーボード Bluetooth 折りたたみ iPad A16 第11世代 第10世代 第9世代 第8世代 ブルートゥース キーボード スマホスタンド付き JIS配列 静音 軽量 iOS Android Windows対応 タブレット マルチペアリング 技適認証 テレワーク 在宅勤務 Ewin 送料無料"
  },
@@ -25147,6 +25359,12 @@
     "price": 3582,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 3582,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "ワイヤレスマウスセット",
@@ -25161,7 +25379,7 @@
   "review_count": 296,
   "review_average": 4.41,
   "last_seen": "2026-10-19 22:29",
-  "last_checked": "2026-12-09 21:47",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "ezone:10001303",
   "item_name": "【楽天1位】【ワイヤレスマウスセット】キーボード Bluetooth iPad A16 第11世代 第10世代 第9世代 日本語配列 ワイヤレスキーボード Bluetooth マウス 小型 静音 超薄型 軽量 コンパクト スマホ タブレット パソコン Mac/iOS/Android/Windows対応 最大3台接続 Ewin 送料無料"
  },
@@ -25465,6 +25683,12 @@
     "price": 1250,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1250,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "単3アルカリ乾電池 40本",
@@ -25479,7 +25703,7 @@
   "review_count": 137,
   "review_average": 4.82,
   "last_seen": "2026-10-19 22:29",
-  "last_checked": "2026-12-09 21:47",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "watch-me:10006181",
   "item_name": "40本セット 単3電池 電池 単3 アルカリ 三菱電機 アルカリ乾電池 単3形 乾電池単3 単3 アルカリ乾電池 防災グッズ 単三 単3電池 LR6N/10S aa 単三電池 単3電池 単三乾電池 電池単三 単3乾電池 乾電池単三 電池単3 電池単三 単3型電池 長持ち アルカリ乾電池1.5V 40個"
  },
@@ -26448,6 +26672,12 @@
     "price": 4730,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 4730,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "JBL GO 4 防水Bluetoothスピーカー",
@@ -26462,7 +26692,7 @@
   "review_count": 323,
   "review_average": 4.79,
   "last_seen": "2026-12-06 17:52",
-  "last_checked": "2026-12-09 21:47",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "jblstore:10000180",
   "item_name": "★ウィンターSALE12％OFF★＼楽天1位／【公式】 JBL Bluetoothスピーカー GO 4 | ジェービーエル 防水 スピーカー Bluetooth 5.3 ブルートゥース ポータブルスピーカー ワイヤレス 屋外 アウトドア ビーチ 防塵 高音質 軽量 小型 お風呂 車内 最大7時間再生"
  },
@@ -27359,6 +27589,12 @@
     "price": 1680,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1680,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "くまモン 2L 天然ミネラルウォーター",
@@ -27373,9 +27609,9 @@
   "review_count": 157,
   "review_average": 4.87,
   "last_seen": "2026-10-20 08:43",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "sktadv:10001820",
-  "item_name": "【400円OFFクーポン配布中】【 送料無料 】【 1ケース 】【ラベルレス】くまモン 天然水 2000ml 9本 シリカ水 阿蘇外輪山 2l 水 国産 ミネラルウォーター シリカウォーター ケイ素水 軟水 硝酸態窒素 亜硝酸態窒素 検査済み PFOS PFOA 検出限界以下"
+  "item_name": "【 送料無料 】【 1ケース 】【ラベルレス】くまモン 天然水 2000ml 9本 シリカ水 阿蘇外輪山 2l 水 国産 ミネラルウォーター シリカウォーター ケイ素水 軟水 硝酸態窒素 亜硝酸態窒素 検査済み PFOS PFOA 検出限界以下"
  },
  "7246f43322": {
   "records": [
@@ -28023,6 +28259,12 @@
     "price": 45800,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 45800,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "XGIMI Elfin Flip Pro プロジェクター",
@@ -28037,7 +28279,7 @@
   "review_count": 219,
   "review_average": 4.73,
   "last_seen": "2026-10-26 12:09",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_code": "xgimi-store:10000066",
   "item_name": "★エントリでP10倍★【過去最安値ビッグセール24,000円OFF】XGIMI Elfin Flip Pro プロジェクター Netflix対応 1080P 400ISO ルーメン コンパクト 家庭用 モバイルプロジェクター スタンド一体 150°回転可能 Dolby Audio 内蔵バッテリー2時間使用可能 オートフォーカス機能"
  },
@@ -30905,6 +31147,12 @@
     "price": 3380,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 3380,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "スマートウォッチ 進化版 Bluetooth通話",
@@ -30920,7 +31168,7 @@
   "review_count": 3361,
   "review_average": 4.33,
   "last_seen": "2026-12-08 20:53",
-  "last_checked": "2026-12-09 21:47",
+  "last_checked": "2026-12-11 00:24",
   "item_name": "【楽天1位】進化版 スマートウォッチ Bluetooth通話 1.85インチ大画面 血中酸素 心拍 歩数 カロリー 健康管理 スマートブレスレット リストバンド 腕時計 着信通知 IP67防水 睡眠 Siri 呼吸 生理周期 音楽再生 SOS 長待機 iPhone Android メンズ レディース DM80 送料無料"
  },
  "426eedbf23": {
@@ -31556,6 +31804,12 @@
     "price": 1440,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1440,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "6口 独立スイッチ 電源タップ",
@@ -31571,7 +31825,7 @@
   "review_count": 621,
   "review_average": 4.61,
   "last_seen": "2026-10-21 08:11",
-  "last_checked": "2026-12-10 07:22",
+  "last_checked": "2026-12-11 00:24",
   "item_name": "【1年保証】電源タップ スイッチタップ 無灯タイプ 6個口 独立スイッチ 壁掛け 180°スイングプラグ ほこり防止シャッター付き 配線しやすい ホワイト 雷ガード アダプター対応 延長コード コンセントプラグ 分岐 回転 省エネ 節電"
  },
  "7bc58a036f": {
@@ -31886,6 +32140,12 @@
     "price": 10990,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 10990,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Anker Soundcore Space One",
@@ -31902,7 +32162,7 @@
   "review_count": 349,
   "review_average": 4.63,
   "last_seen": "2026-12-07 18:51",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "c4d60ba0a1": {
   "records": [
@@ -33782,6 +34042,12 @@
     "price": 1574,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1574,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "UGREEN ワイヤレスマウス 6ボタン 4000DPI",
@@ -33794,11 +34060,11 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/ugreen-gear/cabinet/11871349/90545-1.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/ugreen-gear/90545/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "item_code": "ugreen-gear:10000327",
-  "item_name": "【12/3からスーパーセール30%OFF】UGREEN 人間工学 ワイヤレスマウス 6ボタン コスパ最高マウス 無線2.4GHz 静音マウス5段階DPI切替 4000DPI ノートPC MacBook Chromebook パソコンなど対応 Mac Windows PC Laptop Macbook多機種対応 ピンク ブラック 出張 マウス",
+  "item_name": "【最終日！スーパーセール30%OFF】UGREEN 人間工学 ワイヤレスマウス 6ボタン コスパ最高マウス 無線2.4GHz 静音マウス5段階DPI切替 4000DPI ノートPC MacBook Chromebook パソコンなど対応 Mac Windows PC Laptop Macbook多機種対応 ピンク ブラック 出張 マウス",
   "review_count": 1766,
   "review_average": 4.55,
   "last_seen": "2026-11-30 01:12",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "77be563202": {
   "records": [
@@ -35068,6 +35334,12 @@
     "t": "2026-12-09 21:47",
     "price": 7800,
     "point": 1
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 7800,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "バッファロー WiFi6 ルーター (3年保証)",
@@ -35084,7 +35356,7 @@
   "review_count": 3684,
   "review_average": 4.62,
   "last_seen": "2026-12-09 21:47",
-  "last_checked": "2026-12-09 21:47",
+  "last_checked": "2026-12-11 00:24",
   "staple": true
  },
  "86e1a6b25d": {
@@ -35387,6 +35659,12 @@
     "t": "2026-12-09 21:47",
     "price": 7980,
     "point": 1
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 7980,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "バッファロー WiFi6 IPv6 ルーター",
@@ -35403,7 +35681,7 @@
   "review_count": 1945,
   "review_average": 4.66,
   "last_seen": "2026-12-09 21:47",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "0ffab5232f": {
   "records": [
@@ -36052,6 +36330,12 @@
     "price": 6282,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 6282,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "前後2カメラドライブレコーダー 3.0",
@@ -36064,11 +36348,11 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/aideall/cabinet/10896179/11069502/1-5.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/aideall/s-xc8-bk/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "item_code": "aideall:10000083",
-  "item_name": "★クーポンで5782円★ドライブレコーダー 前後2カメラ 前後 ドラレコ 半年 保証 ノイズ対策 フルHD高画質 常時 衝撃録画 安全運転 超広角 駐車監視 3.0インチ液晶 暗視 WDR 170°広角 ループ 衝撃 上書き録画 動体検知 32G SDカード カー用品 配線コード 高速起動",
+  "item_name": "★クーポンで5782円&P5倍★ドライブレコーダー 前後2カメラ 前後 ドラレコ 半年 保証 ノイズ対策 フルHD高画質 常時 衝撃録画 安全運転 超広角 駐車監視 3.0インチ液晶 暗視 WDR 170°広角 ループ 衝撃 上書き録画 動体検知 32G SDカード カー用品 配線コード 高速起動",
   "review_count": 526,
   "review_average": 4.51,
   "last_seen": "2026-11-29 01:07",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "09c08487c5": {
   "records": [
@@ -36197,6 +36481,12 @@
     "price": 34410,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 34289,
+    "point": 1,
+    "via": "track"
    }
   ],
   "staple": true,
@@ -36212,7 +36502,7 @@
   "score": 0,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/sokutei/cabinet/rank/4548736132566_r_00.jpg?_ex=400x400",
   "last_seen": "2026-10-23 08:23",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "c206abaa83": {
   "records": [
@@ -37374,6 +37664,12 @@
     "price": 2380,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 2380,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Bluetooth6.1 ワイヤレスイヤホン ANC搭載",
@@ -37390,7 +37686,7 @@
   "review_count": 2151,
   "review_average": 4.58,
   "last_seen": "2026-11-24 04:11",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "cbb70a9a5d": {
   "records": [
@@ -38031,6 +38327,12 @@
     "price": 2790,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 2790,
+    "point": 1,
+    "via": "track"
    }
   ],
   "staple": true,
@@ -38046,7 +38348,7 @@
   "score": 0,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/deal/202610m3/a1645_sale.jpg?_ex=400x400",
   "last_seen": "2026-10-23 21:35",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "7552ef4f5e": {
   "records": [
@@ -38955,6 +39257,12 @@
     "price": 3150,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 3150,
+    "point": 1,
+    "via": "track"
    }
   ],
   "staple": true,
@@ -38970,7 +39278,7 @@
   "score": 0,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/ecojiji/cabinet/05630783/ni-mh/pool_enelongl3-8.jpg?_ex=400x400",
   "last_seen": "2026-10-23 21:35",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "38956b0dec": {
   "records": [
@@ -40262,6 +40570,12 @@
     "price": 7900,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 7900,
+    "point": 1,
+    "via": "track"
    }
   ],
   "staple": true,
@@ -40277,7 +40591,7 @@
   "score": 0,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/justrich/cabinet/08582740/09324256/fire4k3.jpg?_ex=400x400",
   "last_seen": "2026-10-24 08:10",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "30ae0da1ac": {
   "records": [
@@ -40568,6 +40882,12 @@
     "price": 7678,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 7678,
+    "point": 1,
+    "via": "track"
    }
   ],
   "staple": true,
@@ -40583,7 +40903,7 @@
   "score": 0,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/5730/4902370535730.jpg?_ex=400x400",
   "last_seen": "2026-10-24 08:10",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "d8efdf43a3": {
   "records": [
@@ -41189,6 +41509,12 @@
     "price": 18900,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 18900,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Android 10インチ タブレット",
@@ -41205,7 +41531,7 @@
   "review_count": 1523,
   "review_average": 4.52,
   "last_seen": "2026-12-06 17:52",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "8a70a5ef25": {
   "records": [
@@ -41797,6 +42123,12 @@
     "price": 5990,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 5990,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Anker Soundcore P30i 完全ワイヤレスイヤホン",
@@ -41813,7 +42145,7 @@
   "review_count": 303,
   "review_average": 4.64,
   "last_seen": "2026-11-29 17:48",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "641a2fa69d": {
   "records": [
@@ -43885,6 +44217,12 @@
     "t": "2026-12-09 21:47",
     "price": 1480,
     "point": 1
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1480,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "水想い ナチュラルミネラルウォーター 2L×9本",
@@ -43901,7 +44239,7 @@
   "review_count": 8600,
   "review_average": 4.78,
   "last_seen": "2026-12-09 21:47",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "fb1194ec64": {
   "records": [
@@ -44178,6 +44516,12 @@
     "price": 2070,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 2070,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "自転車用 スマホホルダー",
@@ -44194,7 +44538,7 @@
   "review_count": 2072,
   "review_average": 4.55,
   "last_seen": "2026-10-31 22:36",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "ba613746fb": {
   "records": [
@@ -44474,6 +44818,12 @@
     "price": 8800,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 8800,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "JBL TUNE770NC ワイヤレスヘッドホン",
@@ -44486,11 +44836,11 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/jblstore/cabinet/08029756/tune-770nc/th_tune770nc_250401.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/jblstore/tune-770nc/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "item_code": "jblstore:10000135",
-  "item_name": "★エントリー10倍＆32％OFF SALE 在庫限り★【公式限定】 JBL ワイヤレスヘッドホン TUNE770NC | ジェービーエル 高音質 ノイズキャンセリング ヘッドホン ヘッドフォン オーバーイヤー Bluetooth 5.3 アプリ対応 ブルートゥース 折り畳み マルチポイント接続",
+  "item_name": "★まもなく終了エントリー10倍＆32％OFF SALE 在庫限り★【公式限定】 JBL ワイヤレスヘッドホン TUNE770NC | ジェービーエル 高音質 ノイズキャンセリング ヘッドホン ヘッドフォン オーバーイヤー Bluetooth 5.3 アプリ対応 ブルートゥース 折り畳み マルチポイント接続",
   "review_count": 408,
   "review_average": 4.7,
   "last_seen": "2026-12-07 18:51",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "d9403fab05": {
   "records": [
@@ -44761,6 +45111,12 @@
     "price": 25800,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 25800,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "NiPoGi Mini PC N3350 8GB/256GB",
@@ -44777,7 +45133,7 @@
   "review_count": 685,
   "review_average": 4.55,
   "last_seen": "2026-11-01 23:14",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "3b75f286e8": {
   "records": [
@@ -45055,6 +45411,12 @@
     "price": 39800,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 39800,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Transcend ESD310C 1TB ポータブルSSD",
@@ -45071,7 +45433,7 @@
   "review_count": 39,
   "review_average": 4.64,
   "last_seen": "2026-10-26 07:34",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "006f0e0d91": {
   "records": [
@@ -45350,6 +45712,12 @@
     "price": 1980,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1980,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Anker PowerCore 5000mAh モバイルバッテリー",
@@ -45366,7 +45734,7 @@
   "review_count": 5483,
   "review_average": 4.47,
   "last_seen": "2026-12-07 01:19",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "c92bbb3109": {
   "records": [
@@ -46486,6 +46854,12 @@
     "price": 1880,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1880,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "スマホスタンド 360度回転型",
@@ -46502,7 +46876,7 @@
   "review_count": 11651,
   "review_average": 4.65,
   "last_seen": "2026-12-07 18:51",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "7294e6dd83": {
   "records": [
@@ -47068,6 +47442,12 @@
     "price": 160300,
     "point": 2,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 160300,
+    "point": 2,
+    "via": "track"
    }
   ],
   "product_name": "EcoFlow DELTA 3 Classic ポータブル電源",
@@ -47084,7 +47464,7 @@
   "review_count": 948,
   "review_average": 4.65,
   "last_seen": "2026-10-26 23:11",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "b29bb067a4": {
   "records": [
@@ -48476,6 +48856,12 @@
     "price": 1999,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1999,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "強炭酸水 500ml×24本",
@@ -48492,7 +48878,7 @@
   "review_count": 2891,
   "review_average": 4.7,
   "last_seen": "2026-12-05 00:52",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "dac6b9f329": {
   "records": [
@@ -49220,6 +49606,12 @@
     "price": 1154,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1154,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "アサヒ おいしい水 2L×9本",
@@ -49236,7 +49628,7 @@
   "review_count": 50,
   "review_average": 4.74,
   "last_seen": "2026-12-08 20:53",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "60876c1f29": {
   "records": [
@@ -49787,6 +50179,12 @@
     "price": 32900,
     "point": 5,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 32900,
+    "point": 5,
+    "via": "track"
    }
   ],
   "product_name": "Dangbei N2 mini モバイルプロジェクター",
@@ -49803,7 +50201,7 @@
   "review_count": 46,
   "review_average": 4.8,
   "last_seen": "2026-10-27 22:09",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "b9360a6231": {
   "records": [
@@ -50940,7 +51338,7 @@
   "review_count": 948,
   "review_average": 4.54,
   "last_seen": "2026-10-28 22:58",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "d9ab2f1609": {
   "records": [
@@ -51187,6 +51585,12 @@
     "price": 25980,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 25980,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Philips タブレット 10.1インチ T7315",
@@ -51203,7 +51607,7 @@
   "review_count": 2862,
   "review_average": 4.56,
   "last_seen": "2026-11-22 09:21",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "e1349145d0": {
   "records": [
@@ -54393,6 +54797,12 @@
     "price": 5380,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 5380,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "WiMAX+5G 無制限プラン端末",
@@ -54409,7 +54819,7 @@
   "review_count": 572,
   "review_average": 4.65,
   "last_seen": "2026-11-05 00:22",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "5557d11f06": {
   "records": [
@@ -55164,6 +55574,12 @@
     "price": 23980,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 23980,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "AOC タブレット M10 10インチ",
@@ -55180,7 +55596,7 @@
   "review_count": 1317,
   "review_average": 4.57,
   "last_seen": "2026-11-06 09:57",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "6b031b86d7": {
   "records": [
@@ -55704,6 +56120,12 @@
     "price": 5000,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 5000,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "TP-Link EasyMesh対応 高速WiFiルーター",
@@ -55720,7 +56142,7 @@
   "review_count": 1198,
   "review_average": 4.22,
   "last_seen": "2026-12-07 01:19",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "0ef4635745": {
   "records": [
@@ -55972,6 +56394,12 @@
     "price": 17090,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 16999,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "18.5インチ 100Hz ゲーミングモニター",
@@ -55988,7 +56416,7 @@
   "review_count": 140,
   "review_average": 4.5,
   "last_seen": "2026-12-04 11:00",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "415b754395": {
   "records": [
@@ -56482,6 +56910,12 @@
     "price": 33800,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 33800,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "ポータブルSSD 1TB",
@@ -56498,7 +56932,7 @@
   "review_count": 36,
   "review_average": 4.5,
   "last_seen": "2026-11-01 16:34",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "7aacbb371a": {
   "records": [
@@ -57254,6 +57688,12 @@
     "price": 1147,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1147,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "マルチカードリーダー iPhone対応",
@@ -57270,7 +57710,7 @@
   "review_count": 391,
   "review_average": 4.03,
   "last_seen": "2026-11-01 23:14",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "c2a7febc70": {
   "records": [
@@ -57758,6 +58198,12 @@
     "price": 1420,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1420,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "炭酸水 500ml×24本 レモン味",
@@ -57774,7 +58220,7 @@
   "review_count": 2790,
   "review_average": 4.58,
   "last_seen": "2026-11-23 00:14",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "b911c9a990": {
   "records": [
@@ -58256,6 +58702,12 @@
     "price": 5980,
     "point": 10,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 5980,
+    "point": 10,
+    "via": "track"
    }
   ],
   "product_name": "スマートウォッチ レディース 小さめ AMOLED搭載 常時表示 メンズ iPh",
@@ -58272,7 +58724,7 @@
   "review_count": 3845,
   "review_average": 4.31,
   "last_seen": "2026-12-02 02:24",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "6ce59be2e0": {
   "records": [
@@ -58736,6 +59188,12 @@
     "price": 69800,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 69800,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "カベーニ PRO2 フルHD モバイルプロジェクター",
@@ -58748,11 +59206,11 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/ueno-mono/cabinet/09545219/09629925/imgrc0086021431.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/ueno-mono/kabeni-pro2/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "item_code": "ueno-mono:10000046",
-  "item_name": "【SALE限定15000円OFF】 カベーニPRO2 2026モデル フルHD モバイル プロジェクター 小型 天井 ホームシアター 子供 壁 家庭用 コンパクト プロジェクター Bluetooth WiFi HDMI DVD ビジネス モバイルプロジェクター android 小型プロジェクター 天井 ホームプロジェクター",
+  "item_name": "【15000円OFF!本日01:59まで】 カベーニPRO2 2026モデル フルHD モバイル プロジェクター 小型 ワイヤレス 天井 ホームシアター 壁 家庭用 コンパクト プロジェクター Bluetooth WiFi HDMI DVD ビジネス モバイルプロジェクター 小型プロジェクター ホームプロジェクター",
   "review_count": 709,
   "review_average": 4.69,
   "last_seen": "2026-11-03 11:19",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "43fc7983ea": {
   "records": [
@@ -59479,6 +59937,12 @@
     "price": 19999,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 19999,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "18.5インチ フルHDモバイルモニター",
@@ -59495,7 +59959,7 @@
   "review_count": 285,
   "review_average": 4.56,
   "last_seen": "2026-12-07 10:52",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "a638c697ba": {
   "records": [
@@ -60425,6 +60889,12 @@
     "price": 3312,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 3312,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "iPad A16対応 キーボードケース＋マウス",
@@ -60441,7 +60911,7 @@
   "review_count": 437,
   "review_average": 4.4,
   "last_seen": "2026-11-28 17:55",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "9e6c28c466": {
   "records": [
@@ -61499,6 +61969,12 @@
     "price": 5980,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 5980,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Anker Portable SSD 1TB",
@@ -61515,7 +61991,7 @@
   "review_count": 80,
   "review_average": 4.51,
   "last_seen": "2026-12-05 00:52",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "1b8e3b6c10": {
   "records": [
@@ -61729,7 +62205,7 @@
   "review_count": 356,
   "review_average": 4.14,
   "last_seen": "2026-11-28 11:41",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "8143cc0c55": {
   "records": [
@@ -61941,6 +62417,12 @@
     "price": 1000,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1000,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "iPhoneリングベルト 1000円",
@@ -61953,11 +62435,11 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/hello-brillo/cabinet/re01/imgrc0119069854.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/hello-brillo/a0001/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "item_code": "hello-brillo:10000007",
-  "item_name": "【エントリーで最大P10倍】人気No.1 スマホ iphone 13 12 落下防止 ベルト バンド スマホリング かわいい おしゃれ スマホ バンド ホルダー スマホケース アイフォン アンドロイド 落下防止アクセサリ ランキング 1位 iStickme",
+  "item_name": "【25％OFFクーポン+エントリーでP9倍★12/11 1:59迄】人気No.1 スマホ iphone 13 12 落下防止 ベルト バンド スマホリング かわいい おしゃれ スマホ バンド ホルダー スマホケース アイフォン アンドロイド 落下防止アクセサリ ランキング 1位 iStickme",
   "review_count": 3957,
   "review_average": 4.45,
   "last_seen": "2026-11-05 16:56",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "500c9f6e53": {
   "records": [
@@ -62620,6 +63102,12 @@
     "price": 29990,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 29990,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Anker Eufy Auto-Empty C10",
@@ -62636,7 +63124,7 @@
   "review_count": 845,
   "review_average": 4.52,
   "last_seen": "2026-11-18 17:34",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "3f802ae4d2": {
   "records": [
@@ -62842,6 +63330,12 @@
     "price": 29800,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 29800,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Transcend ESD310C 512GB ポータブルSSD",
@@ -62858,7 +63352,7 @@
   "review_count": 25,
   "review_average": 5.0,
   "last_seen": "2026-11-07 09:07",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "4a4c85b235": {
   "records": [
@@ -63058,6 +63552,12 @@
     "price": 2049,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 2049,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "20000mAh 超大容量モバイルバッテリー",
@@ -63074,7 +63574,7 @@
   "review_count": 5129,
   "review_average": 4.54,
   "last_seen": "2026-11-07 09:07",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "9a30394527": {
   "records": [
@@ -63322,6 +63822,12 @@
     "price": 2680,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 2680,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "木製Bluetoothスピーカー",
@@ -63338,7 +63844,7 @@
   "review_count": 490,
   "review_average": 4.41,
   "last_seen": "2026-11-07 16:11",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "49a2bdf44e": {
   "records": [
@@ -63477,6 +63983,12 @@
     "price": 19998,
     "point": 2,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 19998,
+    "point": 2,
+    "via": "track"
    }
   ],
   "product_name": "24.5インチ 200Hzゲーミングモニター",
@@ -63493,7 +64005,7 @@
   "review_count": 135,
   "review_average": 4.67,
   "last_seen": "2026-12-07 01:19",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "f478d0be94": {
   "records": [
@@ -63733,6 +64245,12 @@
     "price": 2680,
     "point": 2,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 2680,
+    "point": 2,
+    "via": "track"
    }
   ],
   "product_name": "SanDisk microSDXC 64GB 140MB/s",
@@ -63749,7 +64267,7 @@
   "review_count": 373,
   "review_average": 4.59,
   "last_seen": "2026-11-07 22:56",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "8cfa636946": {
   "records": [
@@ -63941,6 +64459,12 @@
     "price": 13990,
     "point": 2,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 13990,
+    "point": 2,
+    "via": "track"
    }
   ],
   "product_name": "ロボット掃除機 2800Pa 強力吸引",
@@ -63957,7 +64481,7 @@
   "review_count": 531,
   "review_average": 4.61,
   "last_seen": "2026-11-26 18:31",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "432a578c19": {
   "records": [
@@ -64157,6 +64681,12 @@
     "price": 2862,
     "point": 2,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 2862,
+    "point": 2,
+    "via": "track"
    }
   ],
   "product_name": "イヤーカフ型 ワイヤレスイヤホン",
@@ -64173,7 +64703,7 @@
   "review_count": 1007,
   "review_average": 4.38,
   "last_seen": "2026-11-08 08:38",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "2643336c1e": {
   "records": [
@@ -64373,6 +64903,12 @@
     "price": 29871,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 29871,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "XGIMI WM03H-1 Nova モバイルプロジェクター",
@@ -64389,7 +64925,7 @@
   "review_count": 2,
   "review_average": 5.0,
   "last_seen": "2026-11-08 16:22",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "dab103b576": {
   "records": [
@@ -66701,6 +67237,12 @@
     "price": 13990,
     "point": 2,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 13990,
+    "point": 2,
+    "via": "track"
    }
   ],
   "product_name": "AIRROBO P30 G60 ロボット掃除機",
@@ -66717,7 +67259,7 @@
   "review_count": 657,
   "review_average": 4.54,
   "last_seen": "2026-11-25 12:33",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "26c992c9fa": {
   "records": [
@@ -66891,7 +67433,7 @@
   "review_count": 278,
   "review_average": 4.15,
   "last_seen": "2026-11-10 17:26",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "46146aeb2d": {
   "records": [
@@ -67279,6 +67821,12 @@
     "price": 9990,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 9990,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Anker Soundcore Sport X20",
@@ -67295,7 +67843,7 @@
   "review_count": 271,
   "review_average": 4.57,
   "last_seen": "2026-12-05 00:52",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "0519320247": {
   "records": [
@@ -67662,6 +68210,12 @@
     "price": 43780,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 43780,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Roomba Mini AutoEmpty ロボット掃除機",
@@ -67678,7 +68232,7 @@
   "review_count": 636,
   "review_average": 4.42,
   "last_seen": "2026-11-13 10:05",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "b2a56166ff": {
   "records": [
@@ -68038,6 +68592,12 @@
     "price": 1460,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1460,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "単3アルカリ乾電池 48本セット",
@@ -68054,7 +68614,7 @@
   "review_count": 107,
   "review_average": 4.76,
   "last_seen": "2026-12-07 10:52",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "2973132570": {
   "records": [
@@ -69206,6 +69766,12 @@
     "price": 2050,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 2050,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "小型 静音 ワイヤレスマウス",
@@ -69222,7 +69788,7 @@
   "review_count": 394,
   "review_average": 4.34,
   "last_seen": "2026-11-16 16:59",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "8d01152d1f": {
   "records": [
@@ -70199,6 +70765,12 @@
     "price": 1000,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1000,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "GaNII 20W USB-C 急速充電器",
@@ -70215,7 +70787,7 @@
   "review_count": 753,
   "review_average": 4.62,
   "last_seen": "2026-12-04 11:00",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "8e670c3162": {
   "records": [
@@ -70487,6 +71059,12 @@
     "price": 6580,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 6580,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "集音器 ワイヤレスイヤホン",
@@ -70503,7 +71081,7 @@
   "review_count": 1071,
   "review_average": 4.16,
   "last_seen": "2026-11-20 01:30",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "56d8d4a2f9": {
   "records": [
@@ -71293,6 +71871,12 @@
     "price": 2663,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 2663,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "エレコム T-BR04-2620BR 電源タップ 2m",
@@ -71309,7 +71893,7 @@
   "review_count": 414,
   "review_average": 4.61,
   "last_seen": "2026-12-06 10:41",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "b7c5184358": {
   "records": [
@@ -71503,23 +72087,28 @@
     "price": 2790,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 2790,
+    "point": 1
    }
   ],
-  "product_name": "サンペレグリノ 500ml 炭酸水 24本セット",
+  "product_name": "サンペレグリノ 炭酸水 500ml 24本",
   "category": "日用品・家電",
   "slot": "impulse",
   "badge": "🛒 ついで買い定番",
-  "catch_copy": "炭酸の爽快感が続く",
-  "deal_reason": "・天然炭酸でさっぱり味\n・24本で長期保存も安心\n・食事や料理にさっと使える",
-  "score": 87,
+  "catch_copy": "さわやか炭酸でリフレッシュ",
+  "deal_reason": "・ミネラル豊富で健康サポート\n・冷やすだけで手軽に楽しめる\n・24本セットで常備に最適",
+  "score": 85,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/onestep/cabinet/syoku/syoku08/s00887.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/onestep/s00887/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "item_code": "onestep:10066740",
-  "item_name": "『12/8(火)18:00〜400円OFFクーポン配布中』サンペレグリノ 500ml 24本 S.pellegrino 炭酸水『送料無料（一部地域除く）』",
+  "item_name": "サンペレグリノ 500ml 24本 S.pellegrino 炭酸水『送料無料（一部地域除く）』",
   "review_count": 3014,
   "review_average": 4.49,
-  "last_seen": "2026-11-26 02:56",
-  "last_checked": "2026-12-10 07:22"
+  "last_seen": "2026-12-11 00:24",
+  "last_checked": "2026-12-11 00:24"
  },
  "888e62c28f": {
   "records": [
@@ -71820,6 +72409,12 @@
     "price": 1760,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1760,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "キリン 2L×9本 天然水",
@@ -71836,7 +72431,7 @@
   "review_count": 24,
   "review_average": 4.46,
   "last_seen": "2026-11-26 18:31",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "8a92fb0fdb": {
   "records": [
@@ -72102,6 +72697,12 @@
     "price": 21999,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 21999,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Android 11インチ タブレット 20GB+128GB",
@@ -72118,7 +72719,7 @@
   "review_count": 1482,
   "review_average": 4.53,
   "last_seen": "2026-11-27 11:51",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "e0dec8e03b": {
   "records": [
@@ -72190,6 +72791,12 @@
     "t": "2026-12-09 21:47",
     "price": 1499,
     "point": 1
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1499,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Lamicall 折りたたみスマホスタンド",
@@ -72206,7 +72813,7 @@
   "review_count": 1786,
   "review_average": 4.8,
   "last_seen": "2026-12-09 21:47",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "c1ea47c86e": {
   "records": [
@@ -72280,6 +72887,12 @@
     "price": 2180,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 2180,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "magsaf 車載ホルダー 磁石式",
@@ -72292,11 +72905,11 @@
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/creamchic/cabinet/smp/smp_004/smp-0045_00.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/creamchic/gs-smp-0045/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "item_code": "creamchic:10000255",
-  "item_name": "【12/9迄♪半額＆衝撃29%オフCP】 【楽天1位】 スマホスタンド 車 車載 車載ホルダー 真空吸着 マグネット 吸盤 magsafe スマホホルダー 車 車載ホルダー携帯ホルダー車 超強力 マグセーフ 片手操作 360° 超強磁力 android ダッシュボード ドリンクホルダー",
+  "item_name": "【12/11迄♪半額＆衝撃28%オフCP】 【楽天1位】 スマホスタンド 車 車載 車載ホルダー 真空吸着 マグネット 吸盤 magsafe スマホホルダー 車 車載ホルダー携帯ホルダー車 超強力 マグセーフ 片手操作 360° 超強磁力 android ダッシュボード ドリンクホルダー",
   "review_count": 1931,
   "review_average": 4.45,
   "last_seen": "2026-11-27 18:41",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "765db4c6a9": {
   "records": [
@@ -72656,7 +73269,8 @@
   "review_count": 19,
   "review_average": 4.63,
   "last_seen": "2026-11-28 17:55",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24",
+  "track_miss": 1
  },
  "6d18a40c9e": {
   "records": [
@@ -72820,6 +73434,12 @@
     "price": 5980,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 5980,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "ドライブレコーダー 前後 2カメラ 360度 1440P FHD超高解像度 37",
@@ -72836,7 +73456,7 @@
   "review_count": 507,
   "review_average": 4.23,
   "last_seen": "2026-11-29 01:07",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "fb455a75c8": {
   "records": [
@@ -72897,6 +73517,12 @@
     "price": 8999,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 8999,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "モバイルモニター 15.6インチ 4K 144Hz",
@@ -72913,7 +73539,7 @@
   "review_count": 1374,
   "review_average": 4.54,
   "last_seen": "2026-12-08 20:53",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "bf57ea70b0": {
   "records": [
@@ -72992,6 +73618,12 @@
     "price": 12581,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 12581,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "SONYセンサー 12.5インチ 4K ドライブレコーダー",
@@ -73008,7 +73640,7 @@
   "review_count": 466,
   "review_average": 4.25,
   "last_seen": "2026-11-30 10:56",
-  "last_checked": "2026-12-09 21:47"
+  "last_checked": "2026-12-11 00:24"
  },
  "0b35cf3602": {
   "records": [
@@ -73076,6 +73708,12 @@
     "price": 19800,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 19800,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "200万画素 前後2カメラ ドライブレコーダー",
@@ -73092,7 +73730,7 @@
   "review_count": 457,
   "review_average": 4.6,
   "last_seen": "2026-11-30 10:56",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "913568a9b9": {
   "records": [
@@ -73506,6 +74144,12 @@
     "t": "2026-12-10 07:22",
     "price": 1280,
     "point": 1
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 1280,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "6800mAh 薄型モバイルバッテリー",
@@ -73522,7 +74166,7 @@
   "review_count": 6962,
   "review_average": 4.37,
   "last_seen": "2026-12-10 07:22",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "55472787f7": {
   "records": [
@@ -73794,6 +74438,12 @@
     "price": 4800,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 4800,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "Logitech Signature M750 ワイヤレスマウス",
@@ -73810,7 +74460,7 @@
   "review_count": 262,
   "review_average": 4.45,
   "last_seen": "2026-12-08 05:43",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "d5ea3ce923": {
   "records": [
@@ -73932,6 +74582,12 @@
     "price": 11800,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-11 00:24",
+    "price": 11800,
+    "point": 1,
+    "via": "track"
    }
   ],
   "product_name": "ポータブルSSD 256GB USB3.2 Gen2",
@@ -73948,7 +74604,7 @@
   "review_count": 29,
   "review_average": 4.76,
   "last_seen": "2026-12-09 04:28",
-  "last_checked": "2026-12-10 07:22"
+  "last_checked": "2026-12-11 00:24"
  },
  "73ceaba780": {
   "records": [
@@ -73973,5 +74629,28 @@
   "review_average": 4.23,
   "last_seen": "2026-12-10 07:22",
   "last_checked": "2026-12-10 07:22"
+ },
+ "a301417542": {
+  "records": [
+   {
+    "t": "2026-12-11 00:24",
+    "price": null,
+    "point": null
+   }
+  ],
+  "product_name": "Panasonic 電気シェーバー ES-LV9",
+  "category": "日用品・家電",
+  "slot": "main",
+  "badge": "🔥 本日の目玉",
+  "catch_copy": "肌に優しいスムーズシェーブ",
+  "deal_reason": "・5段階スピードで調整自由\n・防水設計でお風呂でも使用\n・長時間バッテリーで旅行に便利",
+  "score": 88,
+  "image_url": "",
+  "item_url": "",
+  "item_code": "",
+  "item_name": "",
+  "review_count": 0,
+  "review_average": 0,
+  "last_seen": "2026-12-11 00:24"
  }
 }
