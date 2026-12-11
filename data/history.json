@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-12",
+    "products": [
+      "UGREEN ワイヤレスマウス 6ボタン 4000DPI",
+      "Anker Soundcore Select 4 Go スピーカー",
+      "Logitech MK295 ワイヤレス マウス+キーボード",
+      "JBL GO 4 防水 Bluetoothスピーカー",
+      "オシャモバ 5000mAh モバイルバッテリー",
+      "マグネット 充電ケーブル 2本セット"
+    ]
+  },
+  {
     "date": "2026-12-11",
     "products": [
       "Anker Soundcore P30i 完全ワイヤレスイヤホン",
@@ -313,17 +324,6 @@
       "Transcend 128GB スティックSSD ESD310",
       "スマホスタンド 高さ調整型",
       "スマホ・タブレットスタンド 1,015円～"
-    ]
-  },
-  {
-    "date": "2026-11-12",
-    "products": [
-      "Logitech MK295 ワイヤレスセット",
-      "UGREEN ワイヤレスマウス 6ボタン",
-      "Anker Soundcore Select 4 Go",
-      "カベーニ モバイル プロジェクター 小型 ワイヤレス 天井 ホームシアター 子供",
-      "Anker USB-C ケーブル 1m 2本セット",
-      "パナソニック エボルタネオ 単3形 8本パック"
     ]
   }
 ]
