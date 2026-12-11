@@ -893,26 +893,43 @@ def badges_html(deal):
             f'</div>')
 
 
-def score_html(score):
+def review_values(deal):
+    try:
+        return int(deal.get("review_count") or 0), float(deal.get("review_average") or 0)
+    except (TypeError, ValueError):
+        return 0, 0.0
+
+
+def review_mini_html(deal):
+    """小さな商品カード用の1行版（★平均と件数）"""
+    count, avg = review_values(deal)
+    if not count:
+        return ""
+    width = max(0, min(100, avg / 5 * 100))
+    return (f'<p class="mt-1.5 flex items-center gap-1 text-[11px] md:text-xs leading-none text-ink-soft" aria-label="楽天市場のレビュー 5点中{avg:.2f}点、{count:,}件">'
+            f'<span class="relative inline-block tracking-[.04em] text-slate-200" aria-hidden="true">★★★★★<span class="absolute inset-0 overflow-hidden whitespace-nowrap text-amber-400" style="width:{width:.1f}%">★★★★★</span></span>'
+            f'<b class="num text-ink">{avg:.2f}</b><span>({count:,}件)</span></p>')
+
+
+def review_html(deal):
+    """楽天市場のレビュー平均（★）と件数。レビューが無い商品は、その旨だけ薄く出す"""
+    count, avg = review_values(deal)
+    if not count:
+        return """
+                <p class="mt-4 text-xs font-bold text-ink-soft">楽天レビュー：まだありません</p>"""
+    width = max(0, min(100, avg / 5 * 100))
     return f"""
-                <div class="flex items-center gap-2.5 mt-4" title="楽天レビュー・価格の記録・商品説明をもとにAIが付けた目安です">
-                    <span class="text-xs font-bold text-ink-soft whitespace-nowrap">AI注目度</span>
-                    <div class="flex-1 h-2.5 bg-orange-100 rounded-full overflow-hidden">
-                        <div class="h-full rounded-full bg-gradient-to-r from-amber-300 to-orange-500" style="width:{score}%"></div>
-                    </div>
-                    <span class="num text-lg font-extrabold text-orange-600 leading-none">{score}</span>
+                <div class="flex items-center flex-wrap gap-x-2 gap-y-1 mt-4" aria-label="楽天市場のレビュー 5点中{avg:.2f}点、{count:,}件">
+                    <span class="relative inline-block text-lg leading-none tracking-[.08em] text-slate-200" aria-hidden="true">★★★★★<span class="absolute inset-0 overflow-hidden whitespace-nowrap text-amber-400" style="width:{width:.1f}%">★★★★★</span></span>
+                    <span class="num text-lg font-extrabold text-ink leading-none">{avg:.2f}</span>
+                    <span class="text-sm text-ink-soft leading-none"><span class="num font-bold">{count:,}</span>件のレビュー</span>
+                    <span class="text-[11px] font-bold text-rose-700 bg-rose-50 ring-1 ring-rose-100 rounded-full px-2 py-0.5 leading-none">楽天市場</span>
                 </div>"""
 
 
-def grounds_html(deal, show_score=True, open_=False):
+def grounds_html(deal, open_=False):
     """AIが判断に使ったデータを、確認できる事実だけで短く示す"""
     rows = []
-    try:
-        count, avg = int(deal.get("review_count") or 0), float(deal.get("review_average") or 0)
-    except (TypeError, ValueError):
-        count, avg = 0, 0
-    if count:
-        rows.append(("評価", f'<b class="text-ink">★{avg:.2f}</b>（{count:,}件・楽天）'))
     if deal.get("item_url"):
         rows.append(("人気", "楽天でレビューの多い売れ筋"))
     else:
@@ -928,14 +945,13 @@ def grounds_html(deal, show_score=True, open_=False):
         rows.append(("価格", "今回が初登場・価格の記録をスタート"))
     if point_rate_value(deal) >= 2:
         rows.append(("還元", f'<b class="text-amber-700">楽天ポイント{point_rate_value(deal):g}倍</b>'))
-    peek = f'<span class="ml-2 font-normal text-ink-soft whitespace-nowrap">★{avg:.1f}・{count:,}件</span>' if count and not open_ else ""
     items = "".join(f'<dt class="text-[11px] font-bold text-ink-soft bg-white ring-1 ring-slate-200 rounded-full px-2 py-0.5 text-center self-start">{label}</dt>'
                     f'<dd class="text-ink-soft">{text}</dd>' for label, text in rows)
-    note = "※AI注目度は、上のデータと商品説明からAIが出した目安です。" if show_score else "※紹介文は、上のデータと商品説明をもとにAIが書いています。"
+    note = "※紹介文は、上のデータと楽天のレビュー・商品説明をもとにAIが書いています。"
     return f"""
                 <details class="group mt-4 rounded-2xl bg-slate-50 ring-1 ring-slate-200 px-4 py-3 text-[13px]"{" open" if open_ else ""}>
                     <summary class="flex items-center justify-between gap-2 cursor-pointer list-none font-bold text-ink select-none">
-                        <span>AIのチェックポイント{peek}</span>
+                        <span>AIのチェックポイント</span>
                         <span class="text-orange-600 text-xs group-open:rotate-180 transition" aria-hidden="true">▼</span>
                     </summary>
                     <dl class="grid grid-cols-[auto_1fr] gap-x-2.5 gap-y-2 mt-3 leading-relaxed">{items}</dl>
@@ -1053,10 +1069,10 @@ def featured_card(deal, page_url, root):
                         <h3 class="text-xl md:text-2xl font-extrabold text-ink leading-snug mt-3">{html.escape(deal['product_name'])}</h3>
                         <p class="mt-1.5 text-orange-600 font-bold md:text-lg">{html.escape(deal['catch_copy'])}</p>
                         {specs_html(deal)}
-                        {score_html(deal['score'])}
+                        {review_html(deal)}
                         {price_html(deal)}
                         {reasons_html(deal, "text-[15px] md:text-base")}
-                        {grounds_html(deal, True, True)}
+                        {grounds_html(deal, True)}
                         {cta_html(deal, page_url, root)}
                     </div>
                 </div>
@@ -1079,7 +1095,7 @@ def ranked_card(deal, rank, page_url, root):
                         {specs_html(deal)}
                     </div>
                 </div>
-                {score_html(deal['score'])}
+                {review_html(deal)}
                 {price_html(deal)}
                 <div class="flex-1">{reasons_html(deal)}{grounds_html(deal)}</div>
                 {cta_html(deal, page_url, root)}
@@ -1098,8 +1114,9 @@ def impulse_card(deal, idx, page_url, root):
                         {specs_html(deal)}
                     </div>
                 </div>
+                {review_html(deal)}
                 {price_html(deal)}
-                <div class="flex-1">{reasons_html(deal)}{grounds_html(deal, False)}</div>
+                <div class="flex-1">{reasons_html(deal)}{grounds_html(deal)}</div>
                 {cta_html(deal, page_url, root)}
             </article>"""
 
@@ -1228,7 +1245,7 @@ def archive_html(history, root, page_date):
 
 HOW_TO_STEPS = [
     ("clock", "bg-sky-50", "AIが毎日3回チェック", "家電・ガジェット系ニュースや楽天市場の人気商品など、公開情報から候補を自動で集めます。"),
-    ("chart", "bg-amber-50", "注目度をスコア化", "楽天のレビュー評価・件数や価格の記録をもとにAIが判定。紹介した商品はその後も毎日価格をチェックし、値下がりした商品はトップにまとめます。"),
+    ("chart", "bg-amber-50", "レビューと価格をひと目で", "各商品に楽天市場のレビュー評価（★）と件数を表示。紹介した商品はその後も毎日価格をチェックし、値下がりした商品はトップにまとめます。"),
     ("cart", "bg-emerald-50", "各ストアをワンタップ比較", "ボタンからAmazon・楽天などの販売ページへ。価格やポイント還元はストアごとに違うので、見比べてから選べます。"),
 ]
 
@@ -1508,6 +1525,7 @@ def tile_card(deal, idx, root, rank=None):
                 <div class="relative">{rank_html}{thumb}</div>
                 <h3 class="mt-2.5 text-[13px] md:text-[15px] font-extrabold text-ink leading-snug line-clamp-2">{title}</h3>
                 <p class="mt-1 text-xs md:text-[13px] font-bold text-orange-600 line-clamp-1">{html.escape(deal.get("catch_copy") or "")}</p>
+                {review_mini_html(deal)}
                 {price}
                 {f'<div class="flex flex-wrap gap-1 mt-1.5">{chips}</div>' if chips else ""}
                 <div class="mt-auto pt-3 grid grid-cols-2 gap-1.5">
@@ -1640,7 +1658,7 @@ def render_page(deals, history, page_date, root, page_url, events=(), groups=Non
     <main class="max-w-5xl mx-auto px-4 pt-10 md:pt-14 pb-16 space-y-16 md:space-y-20">
         {archive_notice}
         <section id="ranking" class="scroll-mt-24">
-            {section_head("trophy", "注目ガジェット ランキング", "AIがお買い得度・注目度の高い順に並べました。表示価格は楽天参考価格です。", root, page_label)}
+            {section_head("trophy", "注目ガジェット ランキング", "AIがお買い得度・注目度の高い順に並べました。★は楽天市場のレビュー評価、表示価格は楽天参考価格です。", root, page_label)}
             {ranking_cards}
         </section>
         {impulse_section}
@@ -1715,6 +1733,7 @@ def footer_html(root):
             <p>{html.escape(SITE_TAGLINE)}。セール・値下げ情報を毎日 朝・昼・夕方の3回自動更新しています。</p>
             <p class="flex flex-wrap gap-x-4 gap-y-1 font-bold"><a href="{root}index.html#category" class="hover:text-orange-600 hover:underline">カテゴリから探す</a>{"".join(f'<a href="{root}sale/{g["slug"]}.html" class="hover:text-orange-600 hover:underline">{html.escape(guide_label(g))}</a>' for g in SALE_GUIDES)}<a href="{root}drops.html" class="hover:text-orange-600 hover:underline">値下がり一覧</a><a href="{root}index.html#archive" class="hover:text-orange-600 hover:underline">アーカイブ</a><a href="{root}about.html" class="hover:text-orange-600 hover:underline">運営者情報・お問い合わせ</a></p>
             <p>Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。また、{AD_PARTNERS}を利用しています。</p>
+            <p>商品のレビュー評価・件数・参考価格は、楽天ウェブサービスの楽天市場商品検索APIで取得した時点のものです（<a href="https://webservice.rakuten.co.jp/" target="_blank" rel="noopener" class="underline hover:text-orange-600">Supported by Rakuten Developers</a>）。</p>
             <p>掲載内容はAIが公開情報をもとに自動生成したものです。価格・在庫・ポイント倍率は変動するため、購入前に必ず各販売ページでご確認ください。</p>
             <p class="text-xs">最終更新: {TODAY_STR}（日本時間） © {NOW.year} {html.escape(SITE_NAME)}</p>
         </div>
@@ -2229,9 +2248,10 @@ def render_item_page(pid, info):
                     <h1 class="text-xl md:text-2xl font-extrabold text-ink leading-snug mt-3">{html.escape(name)}</h1>
                     <p class="mt-1.5 text-orange-600 font-bold">{html.escape(deal['catch_copy'])}</p>
                     <p class="mt-2 text-xs text-ink-soft">{seen_text}{checked}</p>
+                    {review_html(deal)}
                     {price_html(deal)}
                     {reasons_html(deal, "text-[15px]")}
-                    {grounds_html(deal, False, True)}
+                    {grounds_html(deal, True)}
                     {cta_html(deal, page_url, root, False, "item")}
                 </div>
             </div>
