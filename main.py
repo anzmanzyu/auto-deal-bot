@@ -900,15 +900,21 @@ def review_values(deal):
         return 0, 0.0
 
 
+FEW_REVIEWS = 10  # これ未満は★が高くても当てにならないので、薄く出して「レビュー少なめ」と添える
+
+
 def review_mini_html(deal):
     """小さな商品カード用の1行版（★平均と件数）"""
     count, avg = review_values(deal)
     if not count:
         return ""
     width = max(0, min(100, avg / 5 * 100))
-    return (f'<p class="mt-1.5 flex items-center gap-1 text-[11px] md:text-xs leading-none text-ink-soft" aria-label="楽天市場のレビュー 5点中{avg:.2f}点、{count:,}件">'
-            f'<span class="relative inline-block tracking-[.04em] text-slate-200" aria-hidden="true">★★★★★<span class="absolute inset-0 overflow-hidden whitespace-nowrap text-amber-400" style="width:{width:.1f}%">★★★★★</span></span>'
-            f'<b class="num text-ink">{avg:.2f}</b><span>({count:,}件)</span></p>')
+    few = count < FEW_REVIEWS
+    star_cls = "text-amber-200" if few else "text-amber-400"
+    tail = f'<span>({count:,}件・少なめ)</span>' if few else f'<span>({count:,}件)</span>'
+    return (f'<p class="mt-1.5 flex items-center gap-1 text-[11px] md:text-xs leading-none text-ink-soft" aria-label="楽天市場（このショップ）のレビュー 5点中{avg:.2f}点、{count:,}件">'
+            f'<span class="relative inline-block tracking-[.04em] text-slate-200" aria-hidden="true">★★★★★<span class="absolute inset-0 overflow-hidden whitespace-nowrap {star_cls}" style="width:{width:.1f}%">★★★★★</span></span>'
+            f'<b class="num {"text-ink-soft" if few else "text-ink"}">{avg:.2f}</b>{tail}</p>')
 
 
 def review_html(deal):
@@ -918,12 +924,17 @@ def review_html(deal):
         return """
                 <p class="mt-4 text-xs font-bold text-ink-soft">楽天レビュー：まだありません</p>"""
     width = max(0, min(100, avg / 5 * 100))
+    few = count < FEW_REVIEWS
+    star_cls = "text-amber-200" if few else "text-amber-400"
+    few_tag = ('<span class="text-[11px] font-bold text-ink-soft bg-slate-100 rounded-full px-2 py-0.5 leading-none" '
+               'title="レビューの件数が少ないため、評価は参考程度にご覧ください">レビュー少なめ</span>') if few else ""
     return f"""
-                <div class="flex items-center flex-wrap gap-x-2 gap-y-1 mt-4" aria-label="楽天市場のレビュー 5点中{avg:.2f}点、{count:,}件">
-                    <span class="relative inline-block text-lg leading-none tracking-[.08em] text-slate-200" aria-hidden="true">★★★★★<span class="absolute inset-0 overflow-hidden whitespace-nowrap text-amber-400" style="width:{width:.1f}%">★★★★★</span></span>
-                    <span class="num text-lg font-extrabold text-ink leading-none">{avg:.2f}</span>
+                <div class="flex items-center flex-wrap gap-x-2 gap-y-1 mt-4" aria-label="楽天市場（このショップ）のレビュー 5点中{avg:.2f}点、{count:,}件">
+                    <span class="relative inline-block text-lg leading-none tracking-[.08em] text-slate-200" aria-hidden="true">★★★★★<span class="absolute inset-0 overflow-hidden whitespace-nowrap {star_cls}" style="width:{width:.1f}%">★★★★★</span></span>
+                    <span class="num text-lg font-extrabold {"text-ink-soft" if few else "text-ink"} leading-none">{avg:.2f}</span>
                     <span class="text-sm text-ink-soft leading-none"><span class="num font-bold">{count:,}</span>件のレビュー</span>
-                    <span class="text-[11px] font-bold text-rose-700 bg-rose-50 ring-1 ring-rose-100 rounded-full px-2 py-0.5 leading-none">楽天市場</span>
+                    {few_tag}
+                    <span class="text-[11px] font-bold text-rose-700 bg-rose-50 ring-1 ring-rose-100 rounded-full px-2 py-0.5 leading-none" title="楽天市場の、リンク先ショップの商品ページに付いたレビューです">楽天市場（このショップ）</span>
                 </div>"""
 
 
@@ -1245,7 +1256,7 @@ def archive_html(history, root, page_date):
 
 HOW_TO_STEPS = [
     ("clock", "bg-sky-50", "AIが毎日3回チェック", "家電・ガジェット系ニュースや楽天市場の人気商品など、公開情報から候補を自動で集めます。"),
-    ("chart", "bg-amber-50", "レビューと価格をひと目で", "各商品に楽天市場のレビュー評価（★）と件数を表示。紹介した商品はその後も毎日価格をチェックし、値下がりした商品はトップにまとめます。"),
+    ("chart", "bg-amber-50", "レビューと価格をひと目で", "各商品に、リンク先の楽天ショップのレビュー評価（★）と件数を表示。紹介した商品はその後も毎日価格をチェックし、値下がりした商品はトップにまとめます。"),
     ("cart", "bg-emerald-50", "各ストアをワンタップ比較", "ボタンからAmazon・楽天などの販売ページへ。価格やポイント還元はストアごとに違うので、見比べてから選べます。"),
 ]
 
@@ -1658,7 +1669,7 @@ def render_page(deals, history, page_date, root, page_url, events=(), groups=Non
     <main class="max-w-5xl mx-auto px-4 pt-10 md:pt-14 pb-16 space-y-16 md:space-y-20">
         {archive_notice}
         <section id="ranking" class="scroll-mt-24">
-            {section_head("trophy", "注目ガジェット ランキング", "AIがお買い得度・注目度の高い順に並べました。★は楽天市場のレビュー評価、表示価格は楽天参考価格です。", root, page_label)}
+            {section_head("trophy", "注目ガジェット ランキング", "AIがお買い得度・注目度の高い順に並べました。★はリンク先の楽天ショップのレビュー評価、表示価格は楽天参考価格です。", root, page_label)}
             {ranking_cards}
         </section>
         {impulse_section}
