@@ -18,7 +18,14 @@ jobs:
               with urllib.request.urlopen(f"https://graph.threads.net/v1.0/{path}&access_token={token}", timeout=20) as r:
                   return json.loads(r.read())
           try:
-              posts = get("me/threads?fields=id,timestamp,text,is_reply&limit=40").get("data", [])
+              posts = []
+              page = get("me/threads?fields=id,timestamp,text,is_reply&limit=100")
+              while page.get("data") and len(posts) < 200:
+                  posts += page["data"]
+                  nxt = page.get("paging", {}).get("cursors", {}).get("after")
+                  if not nxt or len(page["data"]) < 100:
+                      break
+                  page = get(f"me/threads?fields=id,timestamp,text,is_reply&limit=100&after={nxt}")
           except urllib.error.HTTPError as e:
               print("posts error", e.code, e.read()[:300]); raise SystemExit(1)
           print("日時\t表示\tいいね\t返信\tリポスト\t本文")
@@ -26,14 +33,18 @@ jobs:
               if p.get("is_reply"):
                   continue
               try:
-                  m = {d["name"]: d["values"][0]["value"] for d in get(f"{p['id']}/insights?metric=views,likes,replies,reposts").get("data", [])}
+                  m = {d["name"]: d["values"][0]["value"] for d in get(f"{p['id']}/insights?metric=views,likes,replies,reposts,shares").get("data", [])}
               except urllib.error.HTTPError as e:
                   print("insights error", e.code, e.read()[:300]); raise SystemExit(1)
-              text = (p.get("text") or "").replace("\n", " ")[:40]
+              text = (p.get("text") or "").replace("\n", " ").replace("\t", " ")[:60]
               print(f"{p['timestamp'][:16]}\t{m.get('views','-')}\t{m.get('likes','-')}\t{m.get('replies','-')}\t{m.get('reposts','-')}\t{text}")
           try:
               u = get("me/threads_insights?metric=views,followers_count")
               print({d["name"]: d.get("total_value", {}).get("value", d.get("values", [{}])[-1].get("value")) for d in u.get("data", [])})
           except urllib.error.HTTPError as e:
               print("account insights error", e.code, e.read()[:200])
+          try:
+              print("CLICKS", json.dumps(get("me/threads_insights?metric=clicks"), ensure_ascii=False)[:6000])
+          except urllib.error.HTTPError as e:
+              print("clicks error", e.code, e.read()[:300])
           PY
