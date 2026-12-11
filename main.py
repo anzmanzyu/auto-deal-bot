@@ -3328,6 +3328,12 @@ def post_blog_to_threads():
 
 TALK_TOPICS_PATH = "data/talk_topics.json"  # 会話型投稿の「質問ネタ」。自由に書き足し・書き換えできる
 TALK_STATE_PATH = "data/talk_state.json"  # 会話型投稿を最後に出した日と、次に使うネタの番号
+# 会話型投稿を毎日「質問ネタ」にする。2026-12の分析で、質問ネタ（【PR】なし）の表示数は中央値301回、
+# 「値下がり→買う？待つ？」は18回、「どっち買う？」は12回で、質問ネタだけが桁違いに見られていたため。
+# False に戻すと、3種類を日替わりで回す元の動きになる
+TALK_QUESTION_ONLY = True
+SNS_STATE_PATH = "data/sns_state.json"  # Threadsに商品紹介を出した日と回数
+THREADS_DEALS_PER_DAY = 2  # 商品紹介（【PR】）の1日の上限。表示数が週ごとに落ちていたため3→2本に減らす
 # 「どっち買う？」で並べる定番商品の組（STAPLE_PRODUCTS の表示名, 比べるポイント）
 TALK_VERSUS = [
     ("ソニー 完全ワイヤレスイヤホン WF-1000XM5", "Apple AirPods 4 ワイヤレスイヤホン", "音とノイキャン重視か、iPhoneとの相性重視か"),
@@ -3369,7 +3375,7 @@ def biggest_drop(products):
 def talk_post(products, state):
     """今日の会話型投稿の (本文, 画像URL, 1コメのURL, トピック) を作る。日替わりで「値下がり→買う？待つ？」
     「どっち買う？」「質問ネタ」を回し、作れない日は質問ネタにする"""
-    kind = NOW.toordinal() % 3
+    kind = 2 if TALK_QUESTION_ONLY else NOW.toordinal() % 3
     if kind == 0:
         found = biggest_drop(products)
         if found:
@@ -3397,14 +3403,17 @@ def talk_post(products, state):
             return text, "", SITE_URL, THREADS_TOPIC
     try:
         with open(TALK_TOPICS_PATH, encoding="utf-8") as f:
-            topics = [t for t in json.load(f) if str(t).strip()]
-    except (OSError, ValueError):
+            # 1件は文字列か {"text": 本文, "link": 1コメで案内するサイト内のページ} のどちらでもよい
+            topics = [t if isinstance(t, dict) else {"text": t} for t in json.load(f)]
+            topics = [t for t in topics if str(t.get("text", "")).strip()]
+    except (OSError, ValueError, AttributeError):
         topics = []
     if not topics:
         return None
     idx = int(state.get("next_topic", 0)) % len(topics)
     state["next_topic"] = idx + 1
-    return topics[idx], "", "", BLOG_SNS_TOPIC
+    link = str(topics[idx].get("link") or "").lstrip("/")
+    return topics[idx]["text"], "", (SITE_URL + link if link else ""), BLOG_SNS_TOPIC
 
 
 def post_talk_to_threads():
@@ -3440,8 +3449,12 @@ def post_talk_to_threads():
         json.dump(state, f, ensure_ascii=False, indent=1)
     if link and threads_reply_link():
         time.sleep(5)
+        if topic == THREADS_TOPIC:  # 値下がり・どっち買う？の投稿
+            reply = f"👇 価格の記録はこちら（毎日 朝・昼・夕方に自動更新）\n{threads_url(link, 'talk')}"
+        else:  # 質問ネタ。宣伝色を抑えた一言で、関係するカテゴリのページへ（utm_campaign=question で効果を測る）
+            reply = f"ちなみに、いま安くなってるものは毎日ここにまとめてます👇\n{threads_url(link, 'question')}"
         try:
-            threads_publish(base, {"media_type": "TEXT", "text": f"👇 価格の記録はこちら（毎日 朝・昼・夕方に自動更新）\n{threads_url(link, 'talk')}", "reply_to_id": post_id})
+            threads_publish(base, {"media_type": "TEXT", "text": reply, "reply_to_id": post_id})
         except requests.HTTPError as e:
             print(f"会話型投稿 1コメ投稿エラー（{threads_error(e)}）")
 
@@ -3798,6 +3811,21 @@ def post_weekly_report_to_threads():
     return True
 
 
+def threads_deals_today():
+    """今日Threadsに出した商品紹介の本数"""
+    try:
+        with open(SNS_STATE_PATH, encoding="utf-8") as f:
+            state = json.load(f)
+        return int(state.get("count", 0)) if state.get("date") == TODAY_DATE else 0
+    except (OSError, ValueError, AttributeError, TypeError):
+        return 0
+
+
+def save_threads_deals_today(count):
+    with open(SNS_STATE_PATH, "w", encoding="utf-8") as f:
+        json.dump({"date": TODAY_DATE, "count": count}, f, ensure_ascii=False, indent=1)
+
+
 def post_to_sns(deals):
     """設定済みのSNSにだけ1件投稿する。失敗してもサイト更新には影響させない"""
     if os.getenv("SKIP_SNS") == "true":
@@ -3815,9 +3843,14 @@ def post_to_sns(deals):
         # 反応の無い投稿が続くとおすすめに載りにくいので、昼は値下がり・最安記録の商品があるときだけ出す（1日2〜3本）
         print("SNS投稿: 昼の回は値下がり・最安記録の商品が無いためスキップします。")
         deal = None
+    # GitHubの混雑で実行が数時間遅れ、昼の回の判定がほとんど効いていないため、Threadsは1日の本数で抑える
+    deals_today = threads_deals_today()
+    threads_ok = bool(THREADS_ACCESS_TOKEN) and deals_today < THREADS_DEALS_PER_DAY
+    if THREADS_ACCESS_TOKEN and deal and not threads_ok:
+        print(f"Threads: 今日の商品紹介は{deals_today}本出したためスキップします（上限{THREADS_DEALS_PER_DAY}本）。")
     targets = (
         ("X", all((X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET)), post_to_x),
-        ("Threads", bool(THREADS_ACCESS_TOKEN), post_to_threads),
+        ("Threads", threads_ok, post_to_threads),
     )
     for name, configured, func in targets if deal else ():
         if not configured:
@@ -3825,6 +3858,8 @@ def post_to_sns(deals):
             continue
         try:
             func(deal)
+            if name == "Threads":
+                save_threads_deals_today(deals_today + 1)
         except Exception as e:
             print(f"{name} 投稿エラー（{safe_status(e)}）")
     if THREADS_ACCESS_TOKEN:  # 朝の回で出し、朝の回が飛んだ日は次の回に回す（1日1回）
