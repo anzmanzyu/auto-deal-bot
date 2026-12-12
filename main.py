@@ -507,7 +507,11 @@ def analyze_with_groq(candidates):
         print(f"Groq: {GROQ_MODEL} が利用できないため {model} を使用します。")
     # JSONの形式チェックで400になることがあるため、同じモデル→別モデルの順に再試行する
     fallbacks = [m for m in ("llama-3.3-70b-versatile", "openai/gpt-oss-20b") if m in available and m != model]
-    for attempt_model in [model, model] + fallbacks[:1]:
+    # 429（1分あたりの上限）はモデルごとに別枠なので、少し待って別モデルに切り替える
+    limited = set()
+    for attempt_model in [model, model] + fallbacks:
+        if attempt_model in limited:
+            continue
         payload = {
             "model": attempt_model,
             "messages": [{"role": "user", "content": build_prompt(candidates)}],
@@ -515,9 +519,19 @@ def analyze_with_groq(candidates):
             "temperature": 0.3
         }
         res = requests.post(endpoint, headers=headers, json=payload, timeout=60)
-        if res.status_code != 400:
-            break
-        print(f"Groq: {attempt_model} が400エラー（{groq_error_code(res)}）のため再試行します。")
+        if res.status_code == 400:
+            print(f"Groq: {attempt_model} が400エラー（{groq_error_code(res)}）のため再試行します。")
+            continue
+        if res.status_code == 429:
+            try:
+                wait = min(float(res.headers.get("retry-after") or 10), 30)
+            except ValueError:
+                wait = 10
+            print(f"Groq: {attempt_model} が429エラー（上限）のため {wait:g}秒待って別のモデルで再試行します。")
+            limited.add(attempt_model)
+            time.sleep(wait)
+            continue
+        break
     res.raise_for_status()
     return parse_deals(res.json()["choices"][0]["message"]["content"])
 
@@ -2948,7 +2962,9 @@ def notify_discord(deals):
     if not DISCORD_WEBHOOK_URL:
         return
 
-    picks = [d for d in deals if not d.get("is_sample")][:3]
+    picks = [d for d in deals if not d.get("is_sample") and not d.get("no_ai")][:3]
+    if not picks:
+        return
     auto = pick_sns_deal(deals) if THREADS_ACCESS_TOKEN or X_API_KEY else None
     lines = [f"📢 **{NOW.month}/{NOW.day} {SLOT_LABELS[RUN_SLOT]}の更新｜Xに投稿する文（{len(picks)}件）**",
              "使いたい1件の灰色の枠を長押し →「コピー」→ Xに貼るだけです。"]
@@ -2988,6 +3004,9 @@ def check_health(deals):
     if any(d.get("is_sample") for d in deals):
         alert_discord("AI（Gemini・Groq）がどちらも使えず、サンプルデータでサイトを更新しました。"
                       "GitHub Actions のログで「APIエラー」の行を確認してください。")
+    elif any(d.get("no_ai") for d in deals):
+        alert_discord("AI（Groq・Gemini）が使えなかったため、楽天でレビューの多い商品だけでサイトを更新しました（紹介文・SNS投稿なし）。"
+                      "続くようなら GitHub Actions のログで「APIエラー」の行を確認してください。")
     elif not any(d.get("image_url") for d in deals):
         alert_discord("商品写真が1枚も取得できませんでした。楽天APIの仕様変更やキーの期限切れの可能性があります。")
 
@@ -3013,8 +3032,9 @@ def matsuri_comment(deals):
 
 
 def select_deals(candidates):
-    """Gemini → Groq → サンプルの順に試し、どれかが失敗しても処理を止めない"""
-    for name, key, func in (("Gemini", GEMINI_API_KEY, analyze_with_gemini), ("Groq", GROQ_API_KEY, analyze_with_groq)):
+    """Groq → Gemini → AIなし → サンプルの順に試し、どれかが失敗しても処理を止めない"""
+    # Geminiは無料枠が使えず402が続いているため、Groqを先に試す
+    for name, key, func in (("Groq", GROQ_API_KEY, analyze_with_groq), ("Gemini", GEMINI_API_KEY, analyze_with_gemini)):
         if not key:
             continue
         try:
@@ -3025,6 +3045,13 @@ def select_deals(candidates):
             print(f"{name}の出力が不足していたため次の手段を試します。")
         except Exception as e:
             print(f"{name} APIエラー（{safe_status(e)}）")
+    # AIが使えなくても、楽天の候補が取れていればレビューの多い売れ筋と定番品で実データのページを作る
+    no_ai = normalize_deals([], candidates)
+    if len([d for d in no_ai if d["slot"] == "main"]) >= 2:
+        print("AIが使えないため、楽天でレビューの多い候補と定番品で生成します（紹介文なし・SNS投稿なし）。")
+        for d in no_ai:
+            d["no_ai"] = True
+        return no_ai
     fallback = normalize_deals(sample_deals())
     for d in fallback:
         d["is_sample"] = True  # 見本データはSNSへ投稿しない
@@ -3034,7 +3061,7 @@ def select_deals(candidates):
 def pick_sns_deal(deals):
     """SNSに投稿する1件を選ぶ。値下がり・最安記録の商品を最優先（ついで買い枠の安い商品も対象）し、
     次に目玉枠、その中でおすすめ度が最も高い商品"""
-    pool = [d for d in deals if not d.get("is_sample") and (d["slot"] == "main" or d.get("price_drop") or d.get("record_low"))]
+    pool = [d for d in deals if not d.get("is_sample") and not d.get("no_ai") and (d["slot"] == "main" or d.get("price_drop") or d.get("record_low"))]
     return max(pool, key=lambda d: (bool(d.get("price_drop") or d.get("record_low")), d["slot"] == "main", d["score"])) if pool else None
 
 
@@ -3552,15 +3579,7 @@ def threads_get(path, params):
 
 
 def ai_text(prompt):
-    """短い文章を1つ作る。Gemini → Groq の順に試し、どちらも使えなければ空文字"""
-    if GEMINI_API_KEY:
-        try:
-            res = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}",
-                                json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.7}}, timeout=30)
-            res.raise_for_status()
-            return res.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-        except Exception as e:
-            print(f"返信文: Gemini エラー（{safe_status(e)}）")
+    """短い文章を1つ作る。Groq → Gemini の順に試し（Geminiは402が続いているため後回し）、どちらも使えなければ空文字"""
     if GROQ_API_KEY:
         headers = {"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"}
         for model in dict.fromkeys((GROQ_MODEL, "llama-3.3-70b-versatile")):
@@ -3571,6 +3590,14 @@ def ai_text(prompt):
                 return res.json()["choices"][0]["message"]["content"].strip()
             except Exception as e:
                 print(f"返信文: Groq {model} エラー（{safe_status(e)}）")
+    if GEMINI_API_KEY:
+        try:
+            res = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}",
+                                json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.7}}, timeout=30)
+            res.raise_for_status()
+            return res.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+        except Exception as e:
+            print(f"返信文: Gemini エラー（{safe_status(e)}）")
     return ""
 
 
