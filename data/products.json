@@ -17809,6 +17809,11 @@
     "t": "2026-12-13 08:02",
     "price": null,
     "point": null
+   },
+   {
+    "t": "2026-12-13 23:28",
+    "price": null,
+    "point": null
    }
   ],
   "product_name": "Anker USB-C ケーブル 1m 2本セット",
@@ -17822,7 +17827,7 @@
   "item_url": null,
   "review_count": null,
   "review_average": null,
-  "last_seen": "2026-12-13 08:02",
+  "last_seen": "2026-12-13 23:28",
   "item_code": null,
   "item_name": null
  },
@@ -45942,6 +45947,11 @@
     "t": "2026-12-12 19:32",
     "price": null,
     "point": null
+   },
+   {
+    "t": "2026-12-13 23:28",
+    "price": null,
+    "point": null
    }
   ],
   "product_name": "パナソニック エボルタネオ 単3形 8本パック",
@@ -45957,7 +45967,7 @@
   "item_name": null,
   "review_count": null,
   "review_average": null,
-  "last_seen": "2026-12-12 19:32"
+  "last_seen": "2026-12-13 23:28"
  },
  "d59b6ae38f": {
   "records": [
@@ -50270,23 +50280,28 @@
     "price": 13980,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-13 23:28",
+    "price": 13980,
+    "point": 1
    }
   ],
-  "product_name": "Sonyセンサー搭載 ドライブレコーダー",
-  "category": "日用品・家電",
+  "product_name": "Sony ドライブレコーダー 前後2カメラ 2K",
+  "category": "ガジェット",
   "slot": "main",
   "badge": "🔥 本日の目玉",
-  "catch_copy": "安心の映像記録",
-  "deal_reason": "・高感度Sonyセンサーで鮮明\n・前後カメラで広角カバー\n・駐車監視で安心防犯",
-  "score": 88,
+  "catch_copy": "走行も駐車も安心",
+  "deal_reason": "・Sonyセンサーで高画質撮影\n・前後2カメラで死角ゼロ\n・駐車監視で安心安全",
+  "score": 92,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/askrtech/cabinet/08847615/coupon/imgrc0151923603.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/askrtech/m27-1/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "item_code": "askrtech:10000355",
   "item_name": "【クーポンで9,580円】「楽天1位」 ドライブレコーダー 2カメラ 前後 衝撃録画 フルHD Anero Sonyセンサー 駐車監視対応 高画質 赤外線暗視ライト 小型 ドラレコ 64GB SDカード付 3.0インチ 170度広角視野 LED信号機対策 Gセンサー搭 暗視機能 ノイズ対策済 GPS搭載",
   "review_count": 1613,
   "review_average": 4.05,
-  "last_seen": "2026-12-04 11:00",
-  "last_checked": "2026-12-13 08:02"
+  "last_seen": "2026-12-13 23:28",
+  "last_checked": "2026-12-13 23:28"
  },
  "d8abf5004b": {
   "records": [
@@ -67194,22 +67209,27 @@
     "t": "2026-11-07 22:56",
     "price": null,
     "point": null
+   },
+   {
+    "t": "2026-12-13 23:28",
+    "price": null,
+    "point": null
    }
   ],
   "product_name": "Anker PowerCore 10000mAh ポータブル充電器",
   "category": "ガジェット",
   "slot": "main",
   "badge": "🔥 本日の目玉",
-  "catch_copy": "コンパクトで長持ち",
-  "deal_reason": "・10,000mAhで外出先も安心\n・コンパクトサイズで持ち運び楽々\n・Anker品質で安全充電",
-  "score": 85,
+  "catch_copy": "外出先でもフル充電",
+  "deal_reason": "・コンパクトサイズで持ち運び楽々\n・10000mAhでスマホ2回充電\n・安全保護回路で安心使用",
+  "score": 88,
   "image_url": "",
   "item_url": "",
   "item_code": "",
   "item_name": "",
   "review_count": 0,
   "review_average": 0,
-  "last_seen": "2026-11-07 22:56"
+  "last_seen": "2026-12-13 23:28"
  },
  "6ec61f1844": {
   "records": [
@@ -70221,23 +70241,28 @@
     "price": 19580,
     "point": 10,
     "via": "track"
+   },
+   {
+    "t": "2026-12-13 23:28",
+    "price": 19580,
+    "point": 10
    }
   ],
-  "product_name": "ドライブレコーダー 前後 2カメラ 前後カメラ 前360万画素 後200万画素 ",
+  "product_name": "Sony ドライブレコーダー 2K 前後2カメラ",
   "category": "ガジェット",
   "slot": "main",
   "badge": "🔥 本日の目玉",
-  "catch_copy": "楽天でレビューの多い売れ筋",
-  "deal_reason": "",
-  "score": 84,
+  "catch_copy": "高画質で安全運転",
+  "deal_reason": "・2K映像で細部までクリア\n・前後カメラで全方位カバー\n・コンパクト設計で取り付け簡単",
+  "score": 90,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/higashi/cabinet/06826751/imgrc0097020912.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/higashi/2019-012-dr-hdrw10/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "item_code": "higashi:10000023",
   "item_name": "＼ P10倍＋日曜限定1000円クーポン／【SONYセンサー 2K 楽天1位 高評価4.43点】 ドライブレコーダー 前後 2カメラ 前後カメラ 前360万画素 後200万画素 GPS搭載 駐車監視 あおり運転 常時録画 衝撃録画 WDR 夜間 逆光 広角 ノイズ対策 SDカード ドラレコ HDR-W10plus",
   "review_count": 1295,
   "review_average": 4.43,
-  "last_seen": "2026-11-19 17:49",
-  "last_checked": "2026-12-13 17:35"
+  "last_seen": "2026-12-13 23:28",
+  "last_checked": "2026-12-13 23:28"
  },
  "a13a69137c": {
   "records": [
@@ -73045,6 +73070,11 @@
     "t": "2026-12-04 11:00",
     "price": null,
     "point": null
+   },
+   {
+    "t": "2026-12-13 23:28",
+    "price": null,
+    "point": null
    }
   ],
   "product_name": "Logitech K380 Bluetooth キーボード",
@@ -73052,15 +73082,15 @@
   "slot": "main",
   "badge": "🔥 本日の目玉",
   "catch_copy": "どこでも快適タイピング",
-  "deal_reason": "・マルチデバイスで簡単切替\n・静音キーで静かな作業環境\n・軽量設計で持ち運び便利",
-  "score": 84,
+  "deal_reason": "・マルチデバイス対応で切替簡単\n・軽量設計で持ち運び便利\n・静音キーで快適入力",
+  "score": 85,
   "image_url": "",
   "item_url": "",
   "item_code": "",
   "item_name": "",
   "review_count": 0,
   "review_average": 0,
-  "last_seen": "2026-12-04 11:00"
+  "last_seen": "2026-12-13 23:28"
  },
  "ab2d9f42c2": {
   "records": [
