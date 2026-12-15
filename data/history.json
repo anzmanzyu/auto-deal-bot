@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-16",
+    "products": [
+      "Logitech Signature M650 ワイヤレスマウス",
+      "Ortizan X10B 防塵防水 Bluetoothスピーカー",
+      "優音 ゼロ遅延 3in1 テレビスピーカー",
+      "10インチ Android タブレット (Wi‑Fi)",
+      "モバイルバッテリー 12800mAh (名入れ可)",
+      "GaN急速充電器 15W PD対応 (USB‑C)"
+    ]
+  },
+  {
     "date": "2026-12-15",
     "products": [
       "UGREEN ワイヤレスイヤホン イヤーカフ",
@@ -314,17 +325,6 @@
       "Omikamo 折りたたみ Bluetooth キーボード",
       "Anker USB-C ケーブル 1m 2本セット",
       "パナソニック エボルタネオ 単3形 8本パック"
-    ]
-  },
-  {
-    "date": "2026-11-16",
-    "products": [
-      "Logitech M650 ワイヤレスマウス",
-      "Ortizan X10B Bluetooth スピーカー",
-      "小型 静音 ワイヤレスマウス",
-      "ゼロ遅延 テレビスピーカー 3in1",
-      "microSDHC/SDXC Class10 カード",
-      "マグネット スマホスタンド"
     ]
   }
 ]
