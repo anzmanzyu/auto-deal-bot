@@ -9143,19 +9143,24 @@
     "price": 35999,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-17 23:16",
+    "price": 35999,
+    "point": 1
    }
   ],
-  "product_name": "2K 260Hzゲーミングモニター 27インチ",
+  "product_name": "27インチ 2K 260Hz ゲーミングモニター",
   "category": "ガジェット",
   "slot": "main",
-  "badge": "📉 前回より値下がり",
-  "catch_copy": "圧倒的解像度と超高速",
-  "deal_reason": "・2560×1440で細部まで鮮明\n・260Hzで超滑らか映像\n・IPSで広視野角確保",
-  "score": 93,
+  "badge": "⭐ 高評価の人気品",
+  "catch_copy": "鮮やか色彩が映える",
+  "deal_reason": "・2560×1440の高解像度\n・IPSで広視野角\n・高速リフレッシュで遅延低減",
+  "score": 92,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/qifeng/cabinet/13169327/13169329/111.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/qifeng/hg-4k27/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
-  "last_seen": "2026-12-11 00:24",
-  "last_checked": "2026-12-17 02:55",
+  "last_seen": "2026-12-17 23:16",
+  "last_checked": "2026-12-17 23:16",
   "item_code": "qifeng:10000116",
   "item_name": "＼新着！2K 260Hz・別次元／ゲーミングモニター 27インチ WQHD (2560x1440) 260Hz 240Hz モニター IPS非光沢 95%DCI-P3 400nits輝度 pcモニター 2k 1ms応答 PS5/Switch/Mac/PC対応 FreeSync/HDR/スピーカー搭載/画面回転/高さ調整 サブモニター",
   "review_count": 468,
@@ -18936,6 +18941,11 @@
     "t": "2026-12-17 10:25",
     "price": null,
     "point": null
+   },
+   {
+    "t": "2026-12-17 23:16",
+    "price": null,
+    "point": null
    }
   ],
   "product_name": "Anker USB-C ケーブル 1m 2本セット",
@@ -18949,7 +18959,7 @@
   "item_url": null,
   "review_count": null,
   "review_average": null,
-  "last_seen": "2026-12-17 10:25",
+  "last_seen": "2026-12-17 23:16",
   "item_code": null,
   "item_name": null
  },
@@ -48915,6 +48925,11 @@
     "t": "2026-12-14 07:48",
     "price": null,
     "point": null
+   },
+   {
+    "t": "2026-12-17 23:16",
+    "price": null,
+    "point": null
    }
   ],
   "product_name": "パナソニック エボルタネオ 単3形 8本パック",
@@ -48930,7 +48945,7 @@
   "item_name": null,
   "review_count": null,
   "review_average": null,
-  "last_seen": "2026-12-14 07:48"
+  "last_seen": "2026-12-17 23:16"
  },
  "d59b6ae38f": {
   "records": [
@@ -60585,23 +60600,28 @@
     "price": 29990,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-17 23:16",
+    "price": 29990,
+    "point": 2
    }
   ],
-  "product_name": "27インチ WQHDゲーミングモニター USB-C",
+  "product_name": "27インチ WQHD 260Hz ゲーミングモニター",
   "category": "ガジェット",
   "slot": "main",
-  "badge": "📉 前回より値下がり",
-  "catch_copy": "滑らかな映像で没入感UP",
-  "deal_reason": "・高リフレッシュで快適操作\n・USB‑Cで簡単接続\n・広色域で色鮮やか",
-  "score": 92,
+  "badge": "⭐ 高評価の人気品",
+  "catch_copy": "超高速リフレッシュで快適",
+  "deal_reason": "・260Hzで滑らかな動き\n・USB‑Cで簡単接続\n・色彩豊かなDCI‑P3",
+  "score": 95,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/kksmart/cabinet/13267944/imgrc0135030876.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/kksmart/hg-4k27/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "item_code": "kksmart:10000008",
   "item_name": "★3年保証！Type-C付！ゲーミングモニター 27インチ WQHD 260Hz 240Hz 120Hz USB-C接続 95%DCI-P3 2K 2560×1440 65w給電 400nits FAST IPS 1ms MPRT/OD/HDR スピーカー搭載 全方向スタンド PS5/Switch/Mac/PC SK-2K27 スレートグレー",
-  "review_count": 343,
+  "review_count": 344,
   "review_average": 4.73,
-  "last_seen": "2026-11-26 11:51",
-  "last_checked": "2026-12-17 02:55"
+  "last_seen": "2026-12-17 23:16",
+  "last_checked": "2026-12-17 23:16"
  },
  "6c40d1f27a": {
   "records": [
@@ -81732,6 +81752,11 @@
     "price": 14960,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-17 23:16",
+    "price": 14960,
+    "point": 1
    }
   ],
   "product_name": "ドライブレコーダー 前後 2カメラ 駐車監視 前後カメラ 前360万画素 後20",
@@ -81740,15 +81765,15 @@
   "badge": "⭐ 高評価の人気品",
   "catch_copy": "楽天でレビューの多い売れ筋",
   "deal_reason": "",
-  "score": 87,
+  "score": 91,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/higashi/cabinet/08058751/hdr-w200l-tn3.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/higashi/21-012-dr-hdrw200l/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "item_code": "higashi:10000045",
   "item_name": "【楽天1位 前方 2K 評価4.55点】 ドライブレコーダー 前後 2カメラ 駐車監視 前後カメラ 前360万画素 後200万画素 GPS搭載 あおり運転 常時録画 衝撃録画 WDR 夜間 フルHD LED信号機対策 ノイズ対策済 ドラレコ HDR-w200L",
-  "review_count": 716,
+  "review_count": 718,
   "review_average": 4.55,
-  "last_seen": "2026-11-26 11:51",
-  "last_checked": "2026-12-17 16:19"
+  "last_seen": "2026-12-17 23:16",
+  "last_checked": "2026-12-17 23:16"
  },
  "714b8a2263": {
   "records": [
@@ -83446,6 +83471,11 @@
     "price": 11380,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-17 23:16",
+    "price": 11380,
+    "point": 1
    }
   ],
   "product_name": "ドライブレコーダー 前後 2カメラ 360度 1440P FHD超高解像度 37",
@@ -83454,15 +83484,15 @@
   "badge": "🔥 本日の目玉",
   "catch_copy": "楽天でレビューの多い売れ筋",
   "deal_reason": "",
-  "score": 83,
-  "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/rise0828/cabinet/13650578/13696838/dash-camera-5979.jpg?_ex=400x400",
+  "score": 90,
+  "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/rise0828/cabinet/13650578/13661092/651651.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/rise0828/b2h21prohe/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "item_code": "rise0828:10000044",
   "item_name": "【クーポンで5918円】【新進化版＆楽天1位】 ドライブレコーダー 前後 2カメラ 360度 1440P FHD超高解像度 370万画素 赤外線暗視ライト 170度超広角 ドラレコ 駐車監視 動体検知 Gセンサー HDR WDR 全国LED信号機対策 テープ式&吸盤式 敬老の日 ギフト",
-  "review_count": 507,
-  "review_average": 4.23,
-  "last_seen": "2026-11-29 01:07",
-  "last_checked": "2026-12-17 02:55"
+  "review_count": 511,
+  "review_average": 4.22,
+  "last_seen": "2026-12-17 23:16",
+  "last_checked": "2026-12-17 23:16"
  },
  "fb455a75c8": {
   "records": [
