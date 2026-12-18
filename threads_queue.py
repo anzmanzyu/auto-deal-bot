@@ -360,7 +360,10 @@ def run_queue(queue):
             notify(f"「{f['name']}」を読めませんでした（{reason}）。JSONの形を確認してください。")
 
     base = None
-    order = sorted(queue.items, key=lambda n: str(queue.items[n]["data"].get("scheduled_at", "")))
+    # 同じ時刻なら、返信・引用（1コメなど）は元の投稿のあとに回す。同じ回で元の投稿IDを使って出せる
+    order = sorted(queue.items, key=lambda n: (
+        str(queue.items[n]["data"].get("scheduled_at", "")),
+        any(queue.items[n]["data"].get(k) for k in ("reply_to_file", "quote_file"))))
     for name in order:
         data = queue.items[name]["data"]
         status = data.get("status", "")
