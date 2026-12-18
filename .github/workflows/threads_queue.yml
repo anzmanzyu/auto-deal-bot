@@ -1,0 +1,46 @@
+name: Threads Queue
+
+# Googleドライブ「AI連携/Threads投稿/」の承認済みファイルを、予定時刻にThreadsへ出す。
+# GitHubの時刻指定は数時間遅れるので、外部タイマー（cron-job.org）から15分ごとに workflow_dispatch で起動する。
+# 下の schedule は外部タイマーが止まった時の予備（遅れることがある）。
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 * * * *'
+
+permissions:
+  contents: write  # 画像を threads-media ブランチに置くため
+
+concurrency:
+  group: threads-queue
+  cancel-in-progress: false
+
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests google-auth
+
+      - name: Post approved Threads files
+        env:
+          QUEUE_FOLDER_ID: 1lgQRJT1kzSP2r91DAFrWWtuuZmhCgcST   # AI連携/Threads投稿/
+          STATUS_FILE_ID: 1_ihFZDQoKmb7CWzGlTNQx4O-14EUaOMZ    # AI連携/Threads投稿/_status.json
+          PRICE_FILE_ID: 1pUAtTVCIi7Q2WowcAf3aQbn8uLNI_Vr8     # AI連携/価格履歴/最新.json
+          THREADS_QUEUE_START: '2026-12-22'
+          SITE_URL: https://deals.namiki-log.com/
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python threads_queue.py

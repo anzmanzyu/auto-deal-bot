@@ -83,6 +83,10 @@ INDEXNOW_KEY = "6f3b9d2e8a1c4f7b9e0d5a2c8b7f1e4d"
 EVENTS_PATH = "data/events.json"
 EVENT_LOOKAHEAD_DAYS = 14
 THREADS_STATE_PATH = "data/threads_state.json"  # 1コメ（自己返信）でURLを付けられるかの記録
+# この日からThreadsへの自動投稿（セール・質問・ブログ紹介・実録・BF宣伝）を止め、
+# Googleドライブの承認済みファイルだけを threads_queue.py が出す。コメントへの自動返信とXへの投稿は続ける
+THREADS_QUEUE_START = os.getenv("THREADS_QUEUE_START", "")
+THREADS_QUEUE_MODE = bool(THREADS_QUEUE_START) and TODAY_DATE >= THREADS_QUEUE_START
 THREADS_TOPIC = "ガジェット"  # Threadsは1投稿に1トピック。サイトの主題に合わせて固定
 BLOG_URL = "https://namiki-log.com/"  # 運営者のブログ（WordPress）。スマホ記事を1日1回Threadsで紹介する
 BLOG_SNS_CATEGORY = 3  # ブログのカテゴリ「スマホ節約」
@@ -3010,6 +3014,27 @@ def alert_discord(message):
         print(f"Discord通知エラー: {e}")
 
 
+def check_threads_queue():
+    """Threads投稿ジョブ（外部タイマーで15分ごと）が止まっていないかを見る。90分以上動いていなければ知らせる"""
+    token = os.getenv("GITHUB_TOKEN", "")
+    repo = os.getenv("GITHUB_REPOSITORY", "")
+    if not (THREADS_QUEUE_MODE and token and repo):
+        return
+    try:
+        res = requests.get(f"https://api.github.com/repos/{repo}/actions/workflows/threads_queue.yml/runs",
+                           params={"per_page": 1}, timeout=20,
+                           headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+        res.raise_for_status()
+        runs = res.json().get("workflow_runs", [])
+    except Exception as e:
+        print(f"Threads投稿ジョブの確認エラー（{type(e).__name__}）")
+        return
+    last = datetime.fromisoformat(runs[0]["created_at"].replace("Z", "+00:00")) if runs else None
+    if not last or NOW - last > timedelta(minutes=90):
+        when = f"最後に動いたのは{last.astimezone(JST):%m/%d %H:%M}" if last else "一度も動いていません"
+        alert_discord(f"Threads投稿ジョブが止まっているようです（{when}）。cron-job.org のタイマーと、GitHubのトークンの期限を確認してください。")
+
+
 def check_health(deals):
     """サンプルデータでの公開や、商品写真が1枚も取れない回を知らせる"""
     if any(d.get("is_sample") for d in deals):
@@ -3883,8 +3908,10 @@ def post_to_sns(deals):
         deal = None
     # GitHubの混雑で実行が数時間遅れ、昼の回の判定がほとんど効いていないため、Threadsは1日の本数で抑える
     deals_today = threads_deals_today()
-    threads_ok = bool(THREADS_ACCESS_TOKEN) and deals_today < THREADS_DEALS_PER_DAY
-    if THREADS_ACCESS_TOKEN and deal and not threads_ok:
+    threads_ok = bool(THREADS_ACCESS_TOKEN) and deals_today < THREADS_DEALS_PER_DAY and not THREADS_QUEUE_MODE
+    if THREADS_QUEUE_MODE:
+        print(f"Threads: {THREADS_QUEUE_START}からドライブの承認済みファイルだけを出すため、自動投稿はしません（コメントへの返信は続けます）。")
+    elif THREADS_ACCESS_TOKEN and deal and not threads_ok:
         print(f"Threads: 今日の商品紹介は{deals_today}本出したためスキップします（上限{THREADS_DEALS_PER_DAY}本）。")
     targets = (
         ("X", all((X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET)), post_to_x),
@@ -3900,23 +3927,23 @@ def post_to_sns(deals):
                 save_threads_deals_today(deals_today + 1)
         except Exception as e:
             print(f"{name} 投稿エラー（{safe_status(e)}）")
-    if THREADS_ACCESS_TOKEN:  # 朝の回で出し、朝の回が飛んだ日は次の回に回す（1日1回）
+    if THREADS_ACCESS_TOKEN and not THREADS_QUEUE_MODE:  # 朝の回で出し、朝の回が飛んだ日は次の回に回す（1日1回）
         try:
             post_bf_promo_to_threads()
         except Exception as e:
             print(f"BF宣伝 エラー（{safe_status(e)}）")
-    if THREADS_ACCESS_TOKEN and RUN_SLOT >= 1:  # 昼の回で紹介し、昼の回が飛んだ日は夕方に回す
+    if THREADS_ACCESS_TOKEN and not THREADS_QUEUE_MODE and RUN_SLOT >= 1:  # 昼の回で紹介し、昼の回が飛んだ日は夕方に回す
         try:
             post_blog_to_threads()
         except Exception as e:
             print(f"ブログ記事の紹介 エラー（{safe_status(e)}）")
     weekly_done = False
-    if THREADS_ACCESS_TOKEN and RUN_SLOT == 2 and NOW.weekday() == 6:  # 日曜の夕方に週1回の実録。その日は会話型を休む
+    if THREADS_ACCESS_TOKEN and not THREADS_QUEUE_MODE and RUN_SLOT == 2 and NOW.weekday() == 6:  # 日曜の夕方に週1回の実録。その日は会話型を休む
         try:
             weekly_done = post_weekly_report_to_threads()
         except Exception as e:
             print(f"実録投稿 エラー（{safe_status(e)}）")
-    if THREADS_ACCESS_TOKEN and RUN_SLOT == 2 and not weekly_done:  # 夜に見る人が多いので、夕方の回で出す
+    if THREADS_ACCESS_TOKEN and not THREADS_QUEUE_MODE and RUN_SLOT == 2 and not weekly_done:  # 夜に見る人が多いので、夕方の回で出す
         try:
             post_talk_to_threads()
         except Exception as e:
@@ -3946,6 +3973,7 @@ elif __name__ == "__main__":
     generate_site(selected_deals)
     notify_discord(selected_deals)
     check_health(selected_deals)
+    check_threads_queue()
 
     print("4. SNS自動投稿中...")
     post_to_sns(selected_deals)
