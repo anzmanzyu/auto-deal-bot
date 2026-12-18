@@ -55,3 +55,13 @@ jobs:
           gh secret set THREADS_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" < "$f"
           rm -f "$f"
           echo "THREADS_ACCESS_TOKENを新しいトークンに更新しました。"
+
+      - name: Notify failure to Discord
+        if: failure()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -z "$DISCORD_WEBHOOK_URL" ] && exit 0
+          python3 -c 'import json, os; print(json.dumps({"content": "🚨 **Threadsの鍵（トークン）の延長に失敗しました**\n期限が切れるとThreadsへの投稿が止まります。\nログ: " + os.environ["RUN_URL"]}))' \
+            | curl -sS -X POST -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK_URL"
