@@ -39,7 +39,7 @@ INSIGHT_DAYS = 7  # 投稿後この日数だけ、毎日 insights を書き足�
 DAILY_HOUR = 9  # 1日1回の作業（insights・価格履歴・予約残量）をする時刻（日本時間、この時刻以降の最初の回）
 LOW_QUEUE = timedelta(days=2)  # 予約がこれより先まで無ければ知らせる
 MAX_TEXT = 500
-TYPES = ("質問", "集計", "判定", "業界話", "セール", "削除", "テスト")
+TYPES = ("質問", "集計", "判定", "業界話", "セール", "返信", "削除", "テスト")
 GRAPH = "https://graph.threads.net/v1.0"
 DRIVE = "https://www.googleapis.com/drive/v3"
 DRIVE_UPLOAD = "https://www.googleapis.com/upload/drive/v3"
@@ -279,6 +279,8 @@ def publish_item(queue, base, name):
     if wait:
         return wait
     if reply_id:
+        if data.get("type") == "返信" and reply_id in set(STATE.get("answered", [])):
+            return f"返信先 {reply_id} にはもう返信しています（二重返信を防ぐため止めました）"
         fields["reply_to_id"] = reply_id
     if quote_id:
         fields["quote_post_id"] = quote_id
@@ -298,6 +300,8 @@ def publish_item(queue, base, name):
             post_id = threads_publish(base, fields)
             data.update(status="投稿済み", post_id=post_id, posted_at=now_iso(), error="")
             queue.save(name)
+            if data.get("type") == "返信" and reply_id:
+                STATE["answered"] = (STATE.get("answered", []) + [reply_id])[-500:]
             print(f"投稿しました: {name} → {post_id}")
             return ""
         except requests.HTTPError as e:
@@ -408,14 +412,66 @@ def run_queue(queue):
             time.sleep(5)
 
 
-# ---------- 1日1回の作業 ----------
+# ---------- 返信の検知（毎回） ----------
 
-def update_insights(queue):
+def is_question(text):
+    """質問らしい返信か（？で判定する簡易なもの）"""
+    return "?" in text or "？" in text
+
+
+def detect_replies(queue):
+    """投稿後7日以内の投稿（返信・1コメ以外）に付いた返信を毎回読み、replies_text を更新する。
+    自分の返信は除き、自分が返信済みのものには answered: true を付ける。新しい返信があればまとめてDiscordに知らせる"""
     try:
         me = threads_get("me", {"fields": "username"}).get("username", "")
     except requests.HTTPError as e:
-        print(f"insights: 自分のユーザー名が取れません（{threads_error(e)}）")
-        me = ""
+        print(f"返信の検知: 自分のユーザー名が取れません（{threads_error(e)}）")
+        return
+    answered = set(STATE.get("answered", []))
+    new_total, new_questions = 0, 0
+    for name, item in queue.items.items():
+        data = item["data"]
+        if data.get("status") != "投稿済み" or not data.get("post_id") or data.get("type") in ("削除", "返信", "テスト"):
+            continue
+        if data.get("reply_to_id") or data.get("reply_to_file"):
+            continue  # 1コメなどの返信は、元の投稿の会話にまとめて入る
+        try:
+            posted = parse_time(data.get("posted_at", ""))
+        except ValueError:
+            continue
+        if datetime.now(JST) - posted > timedelta(days=INSIGHT_DAYS, hours=12):
+            continue
+        try:
+            conv = threads_get(f"{data['post_id']}/conversation",
+                               {"fields": "id,text,username,timestamp,replied_to", "limit": 100}).get("data", [])
+        except requests.HTTPError as e:
+            print(f"返信の取得エラー {name}: {threads_error(e)}")
+            continue
+        mine_to = {str((c.get("replied_to") or {}).get("id", "")) for c in conv if c.get("username") == me}
+        old_ids = {r.get("id") for r in data.get("replies_text", [])}
+        rows = []
+        for c in conv:
+            if c.get("username") == me:
+                continue
+            rid = str(c.get("id", ""))
+            text = c.get("text") or ""
+            rows.append({"id": rid, "username": c.get("username", ""), "text": text, "timestamp": c.get("timestamp", ""),
+                         "replied_to": str((c.get("replied_to") or {}).get("id", "")),
+                         "question": is_question(text), "answered": rid in mine_to or rid in answered})
+            if rid not in old_ids:
+                new_total += 1
+                new_questions += is_question(text)
+        if rows != data.get("replies_text"):
+            data["replies_text"] = rows
+            data["replies_updated_at"] = now_iso()
+            queue.save(name)
+    if new_total:
+        notify(f"新しい返信が{new_total}件（うち質問らしいもの{new_questions}件）。投稿ファイルの replies_text に入れました。")
+
+
+# ---------- 1日1回の作業 ----------
+
+def update_insights(queue):
     for name, item in queue.items.items():
         data = item["data"]
         if data.get("status") != "投稿済み" or not data.get("post_id") or data.get("type") in ("削除",):
@@ -437,12 +493,6 @@ def update_insights(queue):
             continue
         data["insights"] = {"updated_at": now_iso(), **{k: m.get(k, 0) for k in
                                                        ("views", "likes", "replies", "reposts", "quotes", "shares")}}
-        try:
-            conv = threads_get(f"{pid}/conversation", {"fields": "id,text,username,timestamp", "limit": 100}).get("data", [])
-            data["replies_text"] = [{k: c.get(k, "") for k in ("id", "username", "text", "timestamp")}
-                                    for c in conv if c.get("username") != me]
-        except requests.HTTPError as e:
-            print(f"返信の取得エラー {name}: {threads_error(e)}")
         queue.save(name)
         print(f"insights を書き足しました: {name}")
 
@@ -534,6 +584,10 @@ def main():
     print(f"投稿ファイル {len(queue.items)}件（読めないファイル {len(queue.bad)}件）")
     if THREADS_ACCESS_TOKEN:
         run_queue(queue)
+        try:
+            detect_replies(queue)
+        except Exception as e:
+            print(f"返信の検知エラー: {type(e).__name__}: {str(e)[:160]}")
     else:
         print("THREADS_ACCESS_TOKEN が未設定のため投稿はしません。")
     daily(drive, queue)

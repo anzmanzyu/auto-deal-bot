@@ -84,7 +84,7 @@ EVENTS_PATH = "data/events.json"
 EVENT_LOOKAHEAD_DAYS = 14
 THREADS_STATE_PATH = "data/threads_state.json"  # 1コメ（自己返信）でURLを付けられるかの記録
 # この日からThreadsへの自動投稿（セール・質問・ブログ紹介・実録・BF宣伝）を止め、
-# Googleドライブの承認済みファイルだけを threads_queue.py が出す。コメントへの自動返信とXへの投稿は続ける
+# Googleドライブの承認済みファイルだけを threads_queue.py が出す（コメントへの返信も同じ）。Xへの投稿は続ける
 THREADS_QUEUE_START = os.getenv("THREADS_QUEUE_START", "")
 THREADS_QUEUE_MODE = bool(THREADS_QUEUE_START) and TODAY_DATE >= THREADS_QUEUE_START
 THREADS_TOPIC = "ガジェット"  # Threadsは1投稿に1トピック。サイトの主題に合わせて固定
@@ -3910,7 +3910,7 @@ def post_to_sns(deals):
     deals_today = threads_deals_today()
     threads_ok = bool(THREADS_ACCESS_TOKEN) and deals_today < THREADS_DEALS_PER_DAY and not THREADS_QUEUE_MODE
     if THREADS_QUEUE_MODE:
-        print(f"Threads: {THREADS_QUEUE_START}からドライブの承認済みファイルだけを出すため、自動投稿はしません（コメントへの返信は続けます）。")
+        print(f"Threads: {THREADS_QUEUE_START}からドライブの承認済みファイルだけを出すため、自動投稿・自動返信はしません。")
     elif THREADS_ACCESS_TOKEN and deal and not threads_ok:
         print(f"Threads: 今日の商品紹介は{deals_today}本出したためスキップします（上限{THREADS_DEALS_PER_DAY}本）。")
     targets = (
@@ -3948,7 +3948,8 @@ def post_to_sns(deals):
             post_talk_to_threads()
         except Exception as e:
             print(f"会話型投稿 エラー（{safe_status(e)}）")
-    if THREADS_ACCESS_TOKEN:  # 毎回見て、1日の上限まで返す
+    # 承認制に切り替えた後は、コメントへの返信もドライブの承認済みファイル（type 返信）で出す
+    if THREADS_ACCESS_TOKEN and not THREADS_QUEUE_MODE:  # 毎回見て、1日の上限まで返す
         try:
             reply_to_threads_comments()
         except Exception as e:
