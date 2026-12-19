@@ -470,7 +470,7 @@ def compact_candidates(candidates):
 
 
 def parse_deals(text):
-    text = str(text).strip()
+    text = re.sub(r"<think>.*?</think>", "", str(text), flags=re.S).strip()  # 考える過程を出すモデルの前置きを外す
     # コードブロックや前置きの文章が付いていても、JSON部分だけを読む
     start, end = text.find("{"), text.rfind("}")
     if not text.startswith(("{", "[")) and 0 <= start < end:
@@ -510,20 +510,31 @@ def analyze_with_groq(candidates):
         model = next((m for m in preferred if m in available), text_models[0] if text_models else model)
         print(f"Groq: {GROQ_MODEL} が利用できないため {model} を使用します。")
     # JSONの形式チェックで400になることがあるため、同じモデル→別モデルの順に再試行する
-    fallbacks = [m for m in ("llama-3.3-70b-versatile", "openai/gpt-oss-20b") if m in available and m != model]
+    fallbacks = [m for m in ("llama-3.3-70b-versatile", "moonshotai/kimi-k2-instruct", "qwen/qwen3-32b", "openai/gpt-oss-20b")
+                 if m in available and m != model]
     # 429（1分あたりの上限）はモデルごとに別枠なので、少し待って別モデルに切り替える
+    # 2回目は JSON モードを外して普通の文章として受け取る（gpt-oss は JSON モードの形式チェックで落ちやすいため）
     limited = set()
-    for attempt_model in [model, model] + fallbacks:
+    for attempt_model, json_mode in [(model, True), (model, False)] + [(m, False) for m in fallbacks]:
         if attempt_model in limited:
             continue
         payload = {
             "model": attempt_model,
             "messages": [{"role": "user", "content": build_prompt(candidates)}],
-            "response_format": {"type": "json_object"},
             "temperature": 0.3
         }
-        res = requests.post(endpoint, headers=headers, json=payload, timeout=60)
+        if json_mode:
+            payload["response_format"] = {"type": "json_object"}
+        res = requests.post(endpoint, headers=headers, json=payload, timeout=90)
         if res.status_code == 400:
+            # 形式チェックで落ちても、生成された文章は failed_generation に入っているので、読めればそれを使う
+            try:
+                deals = parse_deals(res.json().get("error", {}).get("failed_generation") or "")
+                if deals:
+                    print(f"Groq: {attempt_model} は形式チェックで400でしたが、生成された文章から読み取りました。")
+                    return deals
+            except (ValueError, AttributeError):
+                pass
             print(f"Groq: {attempt_model} が400エラー（{groq_error_code(res)}）のため再試行します。")
             continue
         if res.status_code == 429:
@@ -535,9 +546,15 @@ def analyze_with_groq(candidates):
             limited.add(attempt_model)
             time.sleep(wait)
             continue
+        if res.ok:
+            try:
+                return parse_deals(res.json()["choices"][0]["message"]["content"])
+            except (ValueError, KeyError, IndexError) as e:
+                print(f"Groq: {attempt_model} の出力が読めなかったため再試行します（{type(e).__name__}）。")
+                continue
         break
     res.raise_for_status()
-    return parse_deals(res.json()["choices"][0]["message"]["content"])
+    raise ValueError("Groqのどのモデルでも読める出力が得られませんでした")
 
 
 def groq_error_code(res):
