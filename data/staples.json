@@ -40,5 +40,29 @@
  },
  "Nintendo Switch Proコントローラー": {
   "pid": "30ae0da1ac"
+ },
+ "Apple AirPods 4 ワイヤレスイヤホン": {
+  "pid": "7a71ec6ef5"
+ },
+ "Anker Soundcore Liberty 4 NC ワイヤレスイヤホン": {
+  "pid": "691a4ff8ce"
+ },
+ "ロジクール ワイヤレスキーボード MX Keys S": {
+  "pid": "7fea6013a0"
+ },
+ "Xiaomi Smart Band 9 スマートバンド": {
+  "pid": "dc1080e2fd"
+ },
+ "Fitbit Charge 6 スマートウォッチ": {
+  "pid": "f8c03da93b"
+ },
+ "JBL FLIP 6 Bluetoothスピーカー": {
+  "pid": "e0ac104eca"
+ },
+ "EcoFlow RIVER 3 ポータブル電源": {
+  "pid": "6783d6bff6"
+ },
+ "DJI Osmo Pocket 3": {
+  "pid": "8482a25a0c"
  }
 }

@@ -84,7 +84,7 @@ EVENTS_PATH = "data/events.json"
 EVENT_LOOKAHEAD_DAYS = 14
 THREADS_STATE_PATH = "data/threads_state.json"  # 1コメ（自己返信）でURLを付けられるかの記録
 # この日からThreadsへの自動投稿（セール・質問・ブログ紹介・実録・BF宣伝）を止め、
-# Googleドライブの承認済みファイルだけを threads_queue.py が出す。コメントへの自動返信とXへの投稿は続ける
+# Googleドライブの承認済みファイルだけを threads_queue.py が出す（コメントへの返信も同じ）。Xへの投稿は続ける
 THREADS_QUEUE_START = os.getenv("THREADS_QUEUE_START", "")
 THREADS_QUEUE_MODE = bool(THREADS_QUEUE_START) and TODAY_DATE >= THREADS_QUEUE_START
 THREADS_TOPIC = "ガジェット"  # Threadsは1投稿に1トピック。サイトの主題に合わせて固定
@@ -470,7 +470,7 @@ def compact_candidates(candidates):
 
 
 def parse_deals(text):
-    text = str(text).strip()
+    text = re.sub(r"<think>.*?</think>", "", str(text), flags=re.S).strip()  # 考える過程を出すモデルの前置きを外す
     # コードブロックや前置きの文章が付いていても、JSON部分だけを読む
     start, end = text.find("{"), text.rfind("}")
     if not text.startswith(("{", "[")) and 0 <= start < end:
@@ -510,20 +510,31 @@ def analyze_with_groq(candidates):
         model = next((m for m in preferred if m in available), text_models[0] if text_models else model)
         print(f"Groq: {GROQ_MODEL} が利用できないため {model} を使用します。")
     # JSONの形式チェックで400になることがあるため、同じモデル→別モデルの順に再試行する
-    fallbacks = [m for m in ("llama-3.3-70b-versatile", "openai/gpt-oss-20b") if m in available and m != model]
+    fallbacks = [m for m in ("llama-3.3-70b-versatile", "moonshotai/kimi-k2-instruct", "qwen/qwen3-32b", "openai/gpt-oss-20b")
+                 if m in available and m != model]
     # 429（1分あたりの上限）はモデルごとに別枠なので、少し待って別モデルに切り替える
+    # 2回目は JSON モードを外して普通の文章として受け取る（gpt-oss は JSON モードの形式チェックで落ちやすいため）
     limited = set()
-    for attempt_model in [model, model] + fallbacks:
+    for attempt_model, json_mode in [(model, True), (model, False)] + [(m, False) for m in fallbacks]:
         if attempt_model in limited:
             continue
         payload = {
             "model": attempt_model,
             "messages": [{"role": "user", "content": build_prompt(candidates)}],
-            "response_format": {"type": "json_object"},
             "temperature": 0.3
         }
-        res = requests.post(endpoint, headers=headers, json=payload, timeout=60)
+        if json_mode:
+            payload["response_format"] = {"type": "json_object"}
+        res = requests.post(endpoint, headers=headers, json=payload, timeout=90)
         if res.status_code == 400:
+            # 形式チェックで落ちても、生成された文章は failed_generation に入っているので、読めればそれを使う
+            try:
+                deals = parse_deals(res.json().get("error", {}).get("failed_generation") or "")
+                if deals:
+                    print(f"Groq: {attempt_model} は形式チェックで400でしたが、生成された文章から読み取りました。")
+                    return deals
+            except (ValueError, AttributeError):
+                pass
             print(f"Groq: {attempt_model} が400エラー（{groq_error_code(res)}）のため再試行します。")
             continue
         if res.status_code == 429:
@@ -535,9 +546,15 @@ def analyze_with_groq(candidates):
             limited.add(attempt_model)
             time.sleep(wait)
             continue
+        if res.ok:
+            try:
+                return parse_deals(res.json()["choices"][0]["message"]["content"])
+            except (ValueError, KeyError, IndexError) as e:
+                print(f"Groq: {attempt_model} の出力が読めなかったため再試行します（{type(e).__name__}）。")
+                continue
         break
     res.raise_for_status()
-    return parse_deals(res.json()["choices"][0]["message"]["content"])
+    raise ValueError("Groqのどのモデルでも読める出力が得られませんでした")
 
 
 def groq_error_code(res):
@@ -1891,6 +1908,11 @@ def staple_match(name, groups):
     return all(any(w in low for w in group) for group in groups)
 
 
+def rakuten_keyword(keyword):
+    """楽天の検索語は半角1文字の語を受け付けない（「AirPods 4」が 400 wrong_parameter になる）ので、全角にして渡す"""
+    return " ".join(chr(ord(w) + 0xFEE0) if len(w) == 1 and "!" <= w <= "~" else w for w in keyword.split())
+
+
 def seed_staples():
     """定番商品を楽天で探して商品データに加える。以後は track_prices が毎日価格を記録する"""
     if not RAKUTEN_APP_ID:
@@ -1910,9 +1932,16 @@ def seed_staples():
             break
         time.sleep(1.2)  # 楽天APIのレート制限(1秒1回)対策
         searched += 1
+        params = {"sort": "-reviewCount", "hits": 30, "availability": 1, "minPrice": lo, "maxPrice": hi, "imageFlag": 1}
         try:
-            hits = rakuten_request({"keyword": keyword, "sort": "-reviewCount", "hits": 30, "availability": 1,
-                                    "minPrice": lo, "maxPrice": hi, "imageFlag": 1})
+            try:
+                hits = rakuten_request({**params, "keyword": rakuten_keyword(keyword)})
+            except requests.HTTPError as e:
+                short = " ".join(w for w in keyword.split() if len(w) >= 2)
+                if getattr(e.response, "status_code", None) != 400 or short == keyword:
+                    raise
+                time.sleep(1.2)  # 全角でも通らなければ、1文字の語を外して探す（商品名の確認は groups で行う）
+                hits = rakuten_request({**params, "keyword": short})
         except Exception as e:
             print(f"定番商品の検索 notice（{label}: {safe_status(e)}{rakuten_error_detail(e)}）")
             continue
@@ -3929,7 +3958,7 @@ def post_to_sns(deals):
     deals_today = threads_deals_today()
     threads_ok = bool(THREADS_ACCESS_TOKEN) and deals_today < THREADS_DEALS_PER_DAY and not THREADS_QUEUE_MODE
     if THREADS_QUEUE_MODE:
-        print(f"Threads: {THREADS_QUEUE_START}からドライブの承認済みファイルだけを出すため、自動投稿はしません（コメントへの返信は続けます）。")
+        print(f"Threads: {THREADS_QUEUE_START}からドライブの承認済みファイルだけを出すため、自動投稿・自動返信はしません。")
     elif THREADS_ACCESS_TOKEN and deal and not threads_ok:
         print(f"Threads: 今日の商品紹介は{deals_today}本出したためスキップします（上限{THREADS_DEALS_PER_DAY}本）。")
     targets = (
@@ -3967,7 +3996,8 @@ def post_to_sns(deals):
             post_talk_to_threads()
         except Exception as e:
             print(f"会話型投稿 エラー（{safe_status(e)}）")
-    if THREADS_ACCESS_TOKEN:  # 毎回見て、1日の上限まで返す
+    # 承認制に切り替えた後は、コメントへの返信もドライブの承認済みファイル（type 返信）で出す
+    if THREADS_ACCESS_TOKEN and not THREADS_QUEUE_MODE:  # 毎回見て、1日の上限まで返す
         try:
             reply_to_threads_comments()
         except Exception as e:
