@@ -461,6 +461,7 @@ def price_summary():
             "id": pid,
             "product_name": p.get("product_name") or p.get("item_name", ""),
             "category": p.get("category", ""),
+            "staple": bool(p.get("staple")),  # 定番枠（型番で選んだ、毎日価格を記録する商品）
             "price": cur,
             "point": (p.get("records") or [{}])[-1].get("point"),
             "min_price": min(x for _, x in prices),
@@ -477,7 +478,8 @@ def price_summary():
     rows.sort(key=lambda r: r["last_record"], reverse=True)
     return {"updated_at": now_iso(),
             "note": "dealsの価格記録の要約。最安・最高は記録を始めた日（records_since）からの値で、過去すべての最安ではありません。"
-                    "record_low はサイトの「当サイト記録で最安」と同じ判定です。",
+                    "record_low はサイトの「当サイト記録で最安」と同じ判定です。"
+                    "staple が true の商品は定番枠（型番で選んで毎日価格を記録している商品）です。",
             "products": rows}
 
 

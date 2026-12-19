@@ -2199,6 +2199,28 @@ def when_cheap_html(info, root):
             </section>"""
 
 
+def item_title_description(name, info, points):
+    """商品ページの title と meta description。検索される言葉（最安値・価格推移・いつ安い）を入れる。
+    最安は「楽天市場で、当サイトが記録を始めてから」の値なので、説明文でその前提とAmazonを含まないことを書く"""
+    tracked = bool(item_url_key(info.get("item_url"))) and not info.get("track_off")
+    if len(points) >= 3:
+        title = f"{name}の最安値と価格推移｜いつ安い？" + ("楽天価格を毎日記録" if tracked else "楽天価格の記録")
+    else:
+        title = f"{name}の価格・セール情報｜楽天価格を記録中"
+    if not points:
+        return title, f"{name}の楽天市場での参考価格と、AIが選んだおすすめポイント。Amazon・楽天の販売ページもすぐ確認できます。"
+    day = lambda t: t[:10].replace("-", "/")
+    short = lambda t: f"{int(t[5:7])}/{int(t[8:10])}" if t[:4] == TODAY_DATE[:4] else day(t)
+    low = min(p for _, p, _ in points)
+    low_at = next(t for t, p, _ in points if p == low)
+    latest_t, latest_p, _ = points[-1]
+    description = f"{name}の楽天市場の価格を{day(points[0][0])}から{len(points)}回記録" + ("（毎日更新）。" if tracked else "。")
+    if len(points) >= 2:
+        description += f"記録開始以降の最安¥{low:,}（{short(low_at)}）、"
+    description += f"最新¥{latest_p:,}（{short(latest_t)}）。Amazonの価格は含みません。"
+    return title, description
+
+
 def render_item_page(pid, info):
     """商品ごとの詳細・価格記録ページ"""
     root = "../"
@@ -2223,10 +2245,7 @@ def render_item_page(pid, info):
         seen_text += "・" if checked else ""
     else:
         seen_text = f"初掲載 {first_seen}・最終掲載 {html.escape(str(info.get('last_seen', ''))[:10].replace('-', '/'))}"
-    title = f"{name}の価格推移・" + ("安い時期" if len(points) >= 3 else "セール情報") + f"｜{SITE_NAME}"
-    description = (f"{name}の楽天参考価格の記録" + ("を毎日更新中。" if info.get("staple") else "と、AIが選んだおすすめポイント。")
-                   + (f"記録中の最安 ¥{min(p for _, p, _ in points):,}・価格の記録{len(points)}回。" if points else "")
-                   + "Amazon・楽天の販売ページもすぐ確認できます。")
+    title, description = item_title_description(name, info, points)
     cat = product_category(name)
     crumbs = [("ホーム", SITE_URL, f"{root}index.html")]
     if cat:
