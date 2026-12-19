@@ -515,6 +515,10 @@ def price_summary():
             "point": (p.get("records") or [{}])[-1].get("point"),
             "min_price": min(x for _, x in prices),
             "max_price": max(x for _, x in prices),
+            # 記録上の最安・最高を付けた日（同じ値が何度もあれば最初と最後の日）
+            "min_price_first_date": next(t for t, x in prices if x == min(y for _, y in prices))[:10],
+            "min_price_last_date": next(t for t, x in reversed(prices) if x == min(y for _, y in prices))[:10],
+            "max_price_last_date": next(t for t, x in reversed(prices) if x == max(y for _, y in prices))[:10],
             "record_low": bool(prev) and cur <= min(prev) and cur < max(prev),  # サイトの「当サイト記録で最安」と同じ判定
             "drop_from_previous": max(prev[-1] - cur, 0) if prev else 0,
             "records_since": prices[0][0],
