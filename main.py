@@ -1891,6 +1891,11 @@ def staple_match(name, groups):
     return all(any(w in low for w in group) for group in groups)
 
 
+def rakuten_keyword(keyword):
+    """楽天の検索語は半角1文字の語を受け付けない（「AirPods 4」が 400 wrong_parameter になる）ので、全角にして渡す"""
+    return " ".join(chr(ord(w) + 0xFEE0) if len(w) == 1 and "!" <= w <= "~" else w for w in keyword.split())
+
+
 def seed_staples():
     """定番商品を楽天で探して商品データに加える。以後は track_prices が毎日価格を記録する"""
     if not RAKUTEN_APP_ID:
@@ -1910,9 +1915,16 @@ def seed_staples():
             break
         time.sleep(1.2)  # 楽天APIのレート制限(1秒1回)対策
         searched += 1
+        params = {"sort": "-reviewCount", "hits": 30, "availability": 1, "minPrice": lo, "maxPrice": hi, "imageFlag": 1}
         try:
-            hits = rakuten_request({"keyword": keyword, "sort": "-reviewCount", "hits": 30, "availability": 1,
-                                    "minPrice": lo, "maxPrice": hi, "imageFlag": 1})
+            try:
+                hits = rakuten_request({**params, "keyword": rakuten_keyword(keyword)})
+            except requests.HTTPError as e:
+                short = " ".join(w for w in keyword.split() if len(w) >= 2)
+                if getattr(e.response, "status_code", None) != 400 or short == keyword:
+                    raise
+                time.sleep(1.2)  # 全角でも通らなければ、1文字の語を外して探す（商品名の確認は groups で行う）
+                hits = rakuten_request({**params, "keyword": short})
         except Exception as e:
             print(f"定番商品の検索 notice（{label}: {safe_status(e)}{rakuten_error_detail(e)}）")
             continue
