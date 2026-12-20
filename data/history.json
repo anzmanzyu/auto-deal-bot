@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-21",
+    "products": [
+      "UGREEN ワイヤレスイヤホン イヤーカフ 空気伝導 Bluetoothイヤホン",
+      "EDIFIER W820NB PLUS Gen2 ワイヤレスヘッドホン Bluetooth 6.1 ノイズキャンセリング",
+      "JBL ワイヤレスイヤホン WAVE BEAM 2 イヤホン Blue",
+      "JBL LIVE BUDS3 イヤホン Bluet",
+      "マグネット 充電ケーブル 磁気リング ケーブル",
+      "選べる2本 急速 60W USB Type-C ケーブル"
+    ]
+  },
+  {
     "date": "2026-12-20",
     "products": [
       "Shokz OpenMove 骨伝導イヤホン",
@@ -314,17 +325,6 @@
       "Anker Nano Power Bank 5000mAh",
       "Anker USB-C ケーブル 1m 2本セット",
       "パナソニック エボルタネオ 単3形 8本パック"
-    ]
-  },
-  {
-    "date": "2026-11-21",
-    "products": [
-      "UGREEN ワイヤレスイヤーカフ イヤホン",
-      "EDIFIER W820NB PLUS ワイヤレスヘッドホン",
-      "ロジクール ワイヤレスキーボード K295",
-      "UGREEN ワイヤレスキーボード Bluetooth",
-      "KIOXIA microSDカード 128GB",
-      "富士ミネラルウォーター 2L×9本"
     ]
   }
 ]
