@@ -20321,6 +20321,11 @@
     "t": "2026-12-22 11:09",
     "price": null,
     "point": null
+   },
+   {
+    "t": "2026-12-22 23:56",
+    "price": null,
+    "point": null
    }
   ],
   "product_name": "Anker USB-C ケーブル 1m 2本セット",
@@ -20334,7 +20339,7 @@
   "item_url": null,
   "review_count": null,
   "review_average": null,
-  "last_seen": "2026-12-22 11:09",
+  "last_seen": "2026-12-22 23:56",
   "item_code": null,
   "item_name": null
  },
@@ -34453,21 +34458,26 @@
     "price": 17980,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-22 23:56",
+    "price": 17980,
+    "point": 1
    }
   ],
-  "product_name": "GPS搭載 11インチ Androidタブレット 128GB",
+  "product_name": "11インチ 128GB Android16 GPS Wi-Fi対応 Wi-Fi ",
   "category": "ガジェット",
   "slot": "main",
   "badge": "🔥 本日の目玉",
-  "catch_copy": "外出先でもナビがすぐ使える",
+  "catch_copy": "楽天でレビューの多い売れ筋",
   "deal_reason": "・GPS搭載で外出先でも安心ナビ\n・大画面で動画や読書が快適\n・軽量設計で持ち運びが楽々",
-  "score": 85,
+  "score": 84,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/tabletpckoubou/cabinet/sub/p50t/at61981-s1-1110-600.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/tabletpckoubou/at60947/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
-  "review_count": 5379,
+  "review_count": 5385,
   "review_average": 4.33,
-  "last_seen": "2026-11-22 00:18",
-  "last_checked": "2026-12-22 16:34",
+  "last_seen": "2026-12-22 23:56",
+  "last_checked": "2026-12-22 23:56",
   "item_code": "tabletpckoubou:10002164",
   "item_name": "＼期間限定★1500円OFF／【GPS搭載 タブレット 】 11インチ 128GB Android16 GPS Wi-Fi対応 Wi-Fi タブレット 8コア Wi-Fiモデル android PC 大画面 タブレットPC クリスマス ギフト TECLAST 正規品 小学生 本体（ 10インチ 以上）クーポン12/25迄"
  },
@@ -52624,6 +52634,11 @@
     "t": "2026-12-22 11:09",
     "price": null,
     "point": null
+   },
+   {
+    "t": "2026-12-22 23:56",
+    "price": null,
+    "point": null
    }
   ],
   "product_name": "パナソニック エボルタネオ 単3形 8本パック",
@@ -52639,7 +52654,7 @@
   "item_name": null,
   "review_count": null,
   "review_average": null,
-  "last_seen": "2026-12-22 11:09"
+  "last_seen": "2026-12-22 23:56"
  },
  "d59b6ae38f": {
   "records": [
@@ -59023,23 +59038,28 @@
     "price": 3600,
     "point": 1,
     "via": "track"
+   },
+   {
+    "t": "2026-12-22 23:56",
+    "price": 3600,
+    "point": 1
    }
   ],
   "product_name": "Logitech M350s Pebble ワイヤレスマウス",
   "category": "ガジェット",
   "slot": "main",
   "badge": "⭐ 高評価の人気品",
-  "catch_copy": "薄型で持ち運び楽々",
-  "deal_reason": "・軽量でポケットにすっきり\n・静音クリックで集中\n・Bluetooth接続が簡単",
-  "score": 90,
+  "catch_copy": "薄型で静かなクリック感",
+  "deal_reason": "・指に馴染むスリム形状\n・Bluetoothでケーブル不要\n・長寿命バッテリーで数年使用",
+  "score": 88,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/mice/m350sgr/m350sgr_r_.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/logicool/m350sgr/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "item_code": "logicool:10000559",
   "item_name": "ロジクール ワイヤレスマウス M350s 無線 マウス Pebble Mouse 2 薄型 静音 Bluetooth Logi Bolt ワイヤレス windows mac Chrome iPad OS M350sGR M350sOW M350sRO M350sGY M350sBL 国内正規品 2年間無償保証",
-  "review_count": 362,
+  "review_count": 368,
   "review_average": 4.53,
-  "last_seen": "2026-12-04 05:33",
-  "last_checked": "2026-12-22 16:34"
+  "last_seen": "2026-12-22 23:56",
+  "last_checked": "2026-12-22 23:56"
  },
  "ced606edfe": {
   "records": [
@@ -80854,23 +80874,28 @@
     "price": 4950,
     "point": 10,
     "via": "track"
+   },
+   {
+    "t": "2026-12-22 23:56",
+    "price": 4950,
+    "point": 10
    }
   ],
-  "product_name": "BRUNO Bluetooth スピーカー",
+  "product_name": "BRUNO Bluetoothスピーカー 防水IPX4",
   "category": "ガジェット",
   "slot": "main",
   "badge": "🔥 本日の目玉",
-  "catch_copy": "防水でどこでも音楽",
-  "deal_reason": "・IPX4防水でアウトドアに最適\n・マグネットで設置が簡単\n・10倍ポイントでお得",
-  "score": 88,
+  "catch_copy": "防水でアウトドアも安心",
+  "deal_reason": "・コンパクトで持ち運び楽々\n・IPX4防水で雨でも使用可\n・磁石付きで設置場所自由",
+  "score": 85,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/bruno-official/cabinet/item/2026_3/4760580_main2.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/bruno-official/4760427/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "item_code": "bruno-official:10000958",
   "item_name": "【P10倍】【BRUNO 公式】 Bluetooth スピーカー BRUNO ブルーノ ボリューム ノブ IPX4 防水 マグネット アウトドア キッチン TWS ハンズフリー おしゃれ サウンド 音楽 ミュージック BDメッセージカード 対応 引っ越し祝い 入学祝い",
-  "review_count": 274,
-  "review_average": 4.44,
-  "last_seen": "2026-12-10 17:50",
-  "last_checked": "2026-12-22 11:09"
+  "review_count": 276,
+  "review_average": 4.43,
+  "last_seen": "2026-12-22 23:56",
+  "last_checked": "2026-12-22 23:56"
  },
  "8921c611fd": {
   "records": [
@@ -94634,5 +94659,29 @@
   "review_average": 4.49,
   "last_seen": "2026-12-22 16:34",
   "last_checked": "2026-12-22 16:34"
+ },
+ "972eb2d6b1": {
+  "records": [
+   {
+    "t": "2026-12-22 23:56",
+    "price": 16200,
+    "point": 1
+   }
+  ],
+  "product_name": "10インチ Androidタブレット 12GB RAM",
+  "category": "ガジェット",
+  "slot": "main",
+  "badge": "🔥 本日の目玉",
+  "catch_copy": "大画面で快適マルチタスク",
+  "deal_reason": "・持ち運びしやすい軽量設計\n・大容量メモリで快適操作\n・長時間バッテリーで外出も安心",
+  "score": 92,
+  "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/blackviewhk/cabinet/13748615/20260918-183505.jpg?_ex=400x400",
+  "item_url": "https://item.rakuten.co.jp/blackviewhk/blackview-tab7wifi-gray-xin/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
+  "item_code": "blackviewhk:10000023",
+  "item_name": "★楽天年間ランキング受賞★【1,000円クーポンOFF！】タブレット 10インチ Android17 Wi-Fiモデル RAM12GB ROM64GB/128GB Android16 タブレット本体 AI タブレットPC 11インチ 8300mAh大容量 高性能 LINE office YouTube視聴 格安タブレット 端末 子供 キッズ T80",
+  "review_count": 17542,
+  "review_average": 4.46,
+  "last_seen": "2026-12-22 23:56",
+  "last_checked": "2026-12-22 23:56"
  }
 }
