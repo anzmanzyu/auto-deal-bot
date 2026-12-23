@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-23",
+    "products": [
+      "SONYセンサー 前方2Kドライブレコーダー",
+      "23.8インチ 240Hz ゲーミングモニター",
+      "前後2カメラ ドライブレコーダー",
+      "Pixio 24インチ 240Hz モニター",
+      "22000mAh 大容量モバイルバッテリー",
+      "iPhone 充電ケーブル MFI認証"
+    ]
+  },
+  {
     "date": "2026-12-22",
     "products": [
       "10インチ Androidタブレット 12GB RAM",
@@ -315,17 +326,6 @@
       "JBL CHARGE ESSENTIAL",
       "USB Type-C ハブ 4in1 HDMI PD",
       "ミネラルウォーター 2L 12本"
-    ]
-  },
-  {
-    "date": "2026-11-23",
-    "products": [
-      "Anker PowerCore 10000mAh モバイルバッテリー",
-      "240Hz 23.8インチ ゲーミングモニター (黒/白)",
-      "27インチ 180Hz ゲーミングモニター",
-      "ユピテル Y-116c 前後2カメラドライブレコーダー",
-      "Anker PowerLine II USB-C ケーブル 1m",
-      "Anker PowerLine II Lightning ケーブル 1m"
     ]
   }
 ]
