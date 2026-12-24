@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-24",
+    "products": [
+      "Anker Soundcore Select 4 Go Bluetooth スピーカー",
+      "UGREEN ワイヤレスマウス 6ボタン 静音 2.4GHz",
+      "Logitech MK295 無線マウス＆キーボードセット",
+      "AOC タブレット M10 10インチ Wi‑Fi 16GB",
+      "オシャモバ 5000mAh モバイルバッテリー 軽量",
+      "VOX 強炭酸水 500ml 24本"
+    ]
+  },
+  {
     "date": "2026-12-23",
     "products": [
       "外付けSSD 1TB NVMe Type-C",
@@ -315,17 +326,6 @@
       "Logitech MK270 ワイヤレスキーボードマウスセット",
       "Anker USB-C ケーブル 1m 2本セット",
       "パナソニック エボルタネオ 単3形 8本パック"
-    ]
-  },
-  {
-    "date": "2026-11-24",
-    "products": [
-      "Logitech MK295 無線マウス+キーボードセット",
-      "Anker Soundcore Select 4 Go",
-      "UGREEN 6ボタン ワイヤレスマウス",
-      "JBL CHARGE ESSENTIAL",
-      "USB Type-C ハブ 4in1 HDMI PD",
-      "ミネラルウォーター 2L 12本"
     ]
   }
 ]
