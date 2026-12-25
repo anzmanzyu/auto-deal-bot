@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-25",
+    "products": [
+      "HUAWEI FreeBuds SE 4 ANC",
+      "Mi T5 OWS ワイヤレスイヤホン",
+      "ロジクール MK270B ワイヤレスキーボードマウスセット",
+      "Transcend ESD310 128GB スティックSSD",
+      "PD 15-100W タイプC 急速充電ケーブル",
+      "LDC 炭酸水 500ml 24本"
+    ]
+  },
+  {
     "date": "2026-12-24",
     "products": [
       "Mi Tune05 ワイヤレスイヤホン",
@@ -315,17 +326,6 @@
       "スマートブレス 進化版 スマートウォッチ",
       "キリン 2L×9本 天然水",
       "スマホスタンド 2段式 アーム"
-    ]
-  },
-  {
-    "date": "2026-11-25",
-    "products": [
-      "JBL LIVE BUDS3 ワイヤレスイヤホン",
-      "HUAWEI FreeBuds SE ワイヤレスイヤホン",
-      "Transcend ESD310 128GB ポータブルSSD",
-      "Logitech MK270 ワイヤレスキーボードマウスセット",
-      "Anker USB-C ケーブル 1m 2本セット",
-      "パナソニック エボルタネオ 単3形 8本パック"
     ]
   }
 ]
