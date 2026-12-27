@@ -29,6 +29,8 @@ DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 GROQ_MODEL = os.getenv("GROQ_MODEL") or "openai/gpt-oss-120b"
 X_API_KEY = os.getenv("X_API_KEY", "")
+# Xへの商品の自動投稿。誤った値下がりが外に出るのを避けるため、2026-12からは止めている（"true" で再開）
+X_AUTO_POST = os.getenv("X_AUTO_POST", "").lower() == "true"
 X_API_SECRET = os.getenv("X_API_SECRET", "")
 X_ACCESS_TOKEN = os.getenv("X_ACCESS_TOKEN", "")
 X_ACCESS_TOKEN_SECRET = os.getenv("X_ACCESS_TOKEN_SECRET", "")
@@ -1060,9 +1062,19 @@ CLICK_PLACES = {"top": "トップ", "archive": "アーカイブ", "item": "商�
 SHOP_CLICK_KEYS = {"amz": "amazon", "rkt": "rakuten", "yahoo": "yahoo"}
 
 
-def click_attrs(store, place):
-    return (f'data-goatcounter-click="click-{store}-{place}" '
+def click_attrs(store, place, pid=""):
+    """商品へのリンクは末尾に商品ID（click-ストア-場所-ID）を付け、商品ごとのクリック数も分かるようにする。
+    ストア・場所ごとの合計は、名前の先頭（click-ストア-場所）でまとめて数える"""
+    return (f'data-goatcounter-click="click-{store}-{place}{"-" + pid if pid else ""}" '
             f'data-goatcounter-title="{CLICK_STORES[store]}（{CLICK_PLACES[place]}）"')
+
+
+def deal_pid(deal):
+    """表示中の商品の商品ページID（item/<ID>.html）。分からなければ空"""
+    if deal.get("pid"):
+        return deal["pid"]
+    m = re.match(r"item/([0-9a-f]{10})\.html$", str(deal.get("item_page") or ""))
+    return m[1] if m else ""
 
 
 def cta_html(deal, page_url, root="", detail_link=True, place=None):
@@ -1075,7 +1087,7 @@ def cta_html(deal, page_url, root="", detail_link=True, place=None):
         shops.append(("yahoo", yahoo_url, "Yahoo!", "Yahoo!ショッピングで見る"))
     buttons = "".join(
         f'\n                    <a href="{html.escape(url)}" target="_blank" rel="nofollow noopener sponsored" class="shop shop-{key}" title="{label}" '
-        f'{click_attrs(SHOP_CLICK_KEYS[key], place)}><b>{name}</b><small>で見る <span aria-hidden="true">›</span></small></a>'
+        f'{click_attrs(SHOP_CLICK_KEYS[key], place, deal_pid(deal))}><b>{name}</b><small>で見る <span aria-hidden="true">›</span></small></a>'
         for key, url, name, label in shops)
     detail = "<span></span>"
     if detail_link and deal.get("item_page"):
@@ -1575,8 +1587,8 @@ def tile_card(deal, idx, root, rank=None):
                 {price}
                 {f'<div class="flex flex-wrap gap-1 mt-1.5">{chips}</div>' if chips else ""}
                 <div class="mt-auto pt-3 grid grid-cols-2 gap-1.5">
-                    <a href="{html.escape(amz_url)}" target="_blank" rel="nofollow noopener sponsored" class="shop shop-amz !min-h-[2.6rem] text-[13px]" title="Amazonで見る" {click_attrs("amazon", place)}><b>Amazon</b></a>
-                    <a href="{html.escape(rkt_url)}" target="_blank" rel="nofollow noopener sponsored" class="shop shop-rkt !min-h-[2.6rem] text-[13px]" title="楽天で見る" {click_attrs("rakuten", place)}><b>楽天</b></a>
+                    <a href="{html.escape(amz_url)}" target="_blank" rel="nofollow noopener sponsored" class="shop shop-amz !min-h-[2.6rem] text-[13px]" title="Amazonで見る" {click_attrs("amazon", place, deal_pid(deal))}><b>Amazon</b></a>
+                    <a href="{html.escape(rkt_url)}" target="_blank" rel="nofollow noopener sponsored" class="shop shop-rkt !min-h-[2.6rem] text-[13px]" title="楽天で見る" {click_attrs("rakuten", place, deal_pid(deal))}><b>楽天</b></a>
                 </div>
             </article>"""
 
@@ -2037,7 +2049,12 @@ def track_prices(skip_pids=()):
         if price <= 0 or item.get("availability") == 0:
             continue  # 売り切れ中は記録しない
         records = [r for r in info.get("records", []) if not (r.get("via") == "track" and str(r.get("t", ""))[:10] == TODAY_DATE)]
-        records.append({"t": TODAY_STR, "price": price, "point": item.get("pointRate", 1), "via": "track"})
+        record = {"t": TODAY_STR, "price": price, "point": item.get("pointRate", 1), "via": "track"}
+        if item.get("reviewCount") is not None:
+            record["rv"] = int(item.get("reviewCount") or 0)  # 楽天のレビュー件数も毎日残す（増え方で売れ行きの目安にする）
+            info["review_count"] = record["rv"]
+            info["review_average"] = item.get("reviewAverage") or info.get("review_average") or 0
+        records.append(record)
         info["records"] = records[-PRODUCT_RECORDS:]
         found.append(pid)
     # ほとんど見つからないときは検索方法の問題とみなし、「販売終了」の判定に数えない
@@ -2228,6 +2245,28 @@ def when_cheap_html(info, root):
             </section>"""
 
 
+def item_title_description(name, info, points):
+    """商品ページの title と meta description。検索される言葉（最安値・価格推移・いつ安い）を入れる。
+    最安は「楽天市場で、当サイトが記録を始めてから」の値なので、説明文でその前提とAmazonを含まないことを書く"""
+    tracked = bool(item_url_key(info.get("item_url"))) and not info.get("track_off")
+    if len(points) >= 3:
+        title = f"{name}の最安値と価格推移｜いつ安い？" + ("楽天価格を毎日記録" if tracked else "楽天価格の記録")
+    else:
+        title = f"{name}の価格・セール情報｜楽天価格を記録中"
+    if not points:
+        return title, f"{name}の楽天市場での参考価格と、AIが選んだおすすめポイント。Amazon・楽天の販売ページもすぐ確認できます。"
+    day = lambda t: t[:10].replace("-", "/")
+    short = lambda t: f"{int(t[5:7])}/{int(t[8:10])}" if t[:4] == TODAY_DATE[:4] else day(t)
+    low = min(p for _, p, _ in points)
+    low_at = next(t for t, p, _ in points if p == low)
+    latest_t, latest_p, _ = points[-1]
+    description = f"{name}の楽天市場の価格を{day(points[0][0])}から{len(points)}回記録" + ("（毎日更新）。" if tracked else "。")
+    if len(points) >= 2:
+        description += f"記録開始以降の最安¥{low:,}（{short(low_at)}）、"
+    description += f"最新¥{latest_p:,}（{short(latest_t)}）。Amazonの価格は含みません。"
+    return title, description
+
+
 def render_item_page(pid, info):
     """商品ごとの詳細・価格記録ページ"""
     root = "../"
@@ -2236,6 +2275,7 @@ def render_item_page(pid, info):
                 category=info.get("category") or "ガジェット", catch_copy=info.get("catch_copy") or "",
                 deal_reason=info.get("deal_reason") or "", image_url=info.get("image_url") or "")
     name = deal["product_name"] = display_name(info)
+    deal["pid"] = pid  # ストアへのリンクのクリックを商品ごとに数えるため
     points = price_points(info)
     latest = points[-1] if points else None
     if latest:
@@ -2252,10 +2292,7 @@ def render_item_page(pid, info):
         seen_text += "・" if checked else ""
     else:
         seen_text = f"初掲載 {first_seen}・最終掲載 {html.escape(str(info.get('last_seen', ''))[:10].replace('-', '/'))}"
-    title = f"{name}の価格推移・" + ("安い時期" if len(points) >= 3 else "セール情報") + f"｜{SITE_NAME}"
-    description = (f"{name}の楽天参考価格の記録" + ("を毎日更新中。" if info.get("staple") else "と、AIが選んだおすすめポイント。")
-                   + (f"記録中の最安 ¥{min(p for _, p, _ in points):,}・価格の記録{len(points)}回。" if points else "")
-                   + "Amazon・楽天の販売ページもすぐ確認できます。")
+    title, description = item_title_description(name, info, points)
     cat = product_category(name)
     crumbs = [("ホーム", SITE_URL, f"{root}index.html")]
     if cat:
@@ -2540,8 +2577,8 @@ def item_list_card(pid, info, root):
                     <p class="text-xs text-ink-soft mt-1">最終掲載 {last}・掲載{seen}回</p>
                     <div class="flex gap-2 mt-3 flex-wrap text-sm font-bold">
                         <a href="{root}item/{pid}.html" class="text-orange-600 hover:underline underline-offset-2">価格の記録 ›</a>
-                        <a href="{html.escape(amz_url)}" target="_blank" rel="nofollow noopener sponsored" {click_attrs("amazon", "category")} class="text-ink-soft hover:text-ink hover:underline underline-offset-2">Amazon ›</a>
-                        <a href="{html.escape(rkt_url)}" target="_blank" rel="nofollow noopener sponsored" {click_attrs("rakuten", "category")} class="text-ink-soft hover:text-ink hover:underline underline-offset-2">楽天 ›</a>
+                        <a href="{html.escape(amz_url)}" target="_blank" rel="nofollow noopener sponsored" {click_attrs("amazon", "category", pid)} class="text-ink-soft hover:text-ink hover:underline underline-offset-2">Amazon ›</a>
+                        <a href="{html.escape(rkt_url)}" target="_blank" rel="nofollow noopener sponsored" {click_attrs("rakuten", "category", pid)} class="text-ink-soft hover:text-ink hover:underline underline-offset-2">楽天 ›</a>
                     </div>
                 </div>
             </article>"""
@@ -2572,8 +2609,8 @@ def drop_card(pid, info, root):
                     <div class="flex gap-1.5 flex-wrap mt-1.5">{chips}</div>
                     <div class="flex gap-x-3 gap-y-1 mt-2.5 flex-wrap text-[13px] md:text-sm font-bold">
                         <a href="{root}item/{pid}.html" class="text-orange-600 hover:underline underline-offset-2">価格の記録 ›</a>
-                        <a href="{html.escape(amz_url)}" target="_blank" rel="nofollow noopener sponsored" {click_attrs("amazon", "drop")} class="text-ink-soft hover:text-ink hover:underline underline-offset-2">Amazon ›</a>
-                        <a href="{html.escape(rkt_url)}" target="_blank" rel="nofollow noopener sponsored" {click_attrs("rakuten", "drop")} class="text-ink-soft hover:text-ink hover:underline underline-offset-2">楽天 ›</a>
+                        <a href="{html.escape(amz_url)}" target="_blank" rel="nofollow noopener sponsored" {click_attrs("amazon", "drop", pid)} class="text-ink-soft hover:text-ink hover:underline underline-offset-2">Amazon ›</a>
+                        <a href="{html.escape(rkt_url)}" target="_blank" rel="nofollow noopener sponsored" {click_attrs("rakuten", "drop", pid)} class="text-ink-soft hover:text-ink hover:underline underline-offset-2">楽天 ›</a>
                     </div>
                 </div>
             </article>"""
@@ -3009,7 +3046,7 @@ def notify_discord(deals):
     picks = [d for d in deals if not d.get("is_sample") and not d.get("no_ai")][:3]
     if not picks:
         return
-    auto = pick_sns_deal(deals) if THREADS_ACCESS_TOKEN or X_API_KEY else None
+    auto = pick_sns_deal(deals) if (THREADS_ACCESS_TOKEN and not THREADS_QUEUE_MODE) or (X_API_KEY and X_AUTO_POST) else None
     lines = [f"📢 **{NOW.month}/{NOW.day} {SLOT_LABELS[RUN_SLOT]}の更新｜Xに投稿する文（{len(picks)}件）**",
              "使いたい1件の灰色の枠を長押し →「コピー」→ Xに貼るだけです。"]
     for no, deal in zip("①②③", picks):
@@ -3943,10 +3980,13 @@ def post_to_sns(deals):
     elif THREADS_ACCESS_TOKEN and deal and not threads_ok:
         print(f"Threads: 今日の商品紹介は{deals_today}本出したためスキップします（上限{THREADS_DEALS_PER_DAY}本）。")
     targets = (
-        ("X", all((X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET)), post_to_x),
+        ("X", X_AUTO_POST and all((X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET)), post_to_x),
         ("Threads", threads_ok, post_to_threads),
     )
     for name, configured, func in targets if deal else ():
+        if name == "X" and not X_AUTO_POST:
+            print("X: 自動投稿は止めています（X_AUTO_POST が true のときだけ投稿します）。")
+            continue
         if not configured:
             print(f"{name}: キー未設定のため投稿をスキップします。")
             continue
