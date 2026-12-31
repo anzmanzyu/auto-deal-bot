@@ -1,5 +1,16 @@
 [
   {
+    "date": "2027-01-01",
+    "products": [
+      "Logitech M240 Silent Bluetooth マウス",
+      "Anker SoundCore 2 ポータブルスピーカー",
+      "FUNLOGY 防水ポータブルスピーカー",
+      "Anker Soundcore 3 Bluetoothスピーカー",
+      "Anker PowerCore 10000mAh モバイルバッテリー",
+      "炭酸水 500ml×24本 (楽天オリジナル)"
+    ]
+  },
+  {
     "date": "2026-12-31",
     "products": [
       "JBL LIVE BUDS3 ワイヤレスイヤホン",
@@ -316,16 +327,6 @@
       "Logitech K295GP ワイヤレスキーボード",
       "USB Type-C ハブ 4ポート HDMI 4K PD対応",
       "アイリスオーヤマ 2L ミネラルウォーター 12本セット"
-    ]
-  },
-  {
-    "date": "2026-12-02",
-    "products": [
-      "Anker Prime Wall Charger (67W, 3 ports, GaN)",
-      "ロジクール ワイヤレスマウス トラックボール M575S",
-      "Anker Nano Power Bank 5000mAh",
-      "Anker USB-C ケーブル 1m 2本セット",
-      "パナソニック エボルタネオ 単3形 8本パック"
     ]
   }
 ]
