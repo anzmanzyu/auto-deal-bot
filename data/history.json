@@ -1,5 +1,16 @@
 [
   {
+    "date": "2027-01-02",
+    "products": [
+      "EDIFIER W820NB PLUS Gen2 ワイヤレスヘッドホン",
+      "Anker Soundcore P31i Bluetoothヘッドホン",
+      "JBL Wave Beam 2 ワイヤレスイヤホン",
+      "Logitech K295GP ワイヤレスキーボード",
+      "モバイルバッテリー 5000mAh 軽量タイプ",
+      "Anker USB-C ケーブル 1m 2本セット"
+    ]
+  },
+  {
     "date": "2027-01-01",
     "products": [
       "Mi Tune05 ワイヤレスイヤホン",
@@ -316,17 +327,6 @@
       "Logitech K380 Bluetooth キーボード",
       "GaNII 20W USB-C 急速充電器",
       "単4・単3 アルカリ乾電池 40本セット"
-    ]
-  },
-  {
-    "date": "2026-12-03",
-    "products": [
-      "EDIFIER W820NB PLUS Gen2 ワイヤレスヘッドホン",
-      "Shokz OpenMove 骨伝導イヤホン",
-      "JBL Wave Beam 2 ワイヤレスイヤホン",
-      "Logitech K295GP ワイヤレスキーボード",
-      "USB Type-C ハブ 4ポート HDMI 4K PD対応",
-      "アイリスオーヤマ 2L ミネラルウォーター 12本セット"
     ]
   }
 ]
