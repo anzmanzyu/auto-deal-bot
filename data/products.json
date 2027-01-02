@@ -85339,23 +85339,28 @@
     "point": 1,
     "via": "track",
     "rv": 1018
+   },
+   {
+    "t": "2027-01-02 23:25",
+    "price": 2680,
+    "point": 1
    }
   ],
-  "product_name": "USB Type-C ハブ HDMI 4K PD87W対応",
+  "product_name": "USB Type-C ハブ 4K HDMI PD87W",
   "category": "ガジェット",
   "slot": "impulse",
   "badge": "🛒 ついで買い定番",
-  "catch_copy": "多機能でデスクがすっきり",
-  "deal_reason": "・HDMIで4K出力可能\n・PD対応で充電も同時に\n・コンパクトで配線整理に最適",
-  "score": 87,
+  "catch_copy": "多機能でデスク整理",
+  "deal_reason": "・HDMIで4K映像出力可能\n・PD対応で充電しながら使用\n・USB3.0で高速データ転送",
+  "score": 86,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/comfystore/cabinet/07370190/07782411/01.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/comfystore/co-usb-1/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "item_code": "comfystore:10000041",
   "item_name": "★楽天1位★【6in1】 USB Type-C ハブ HDMI 4K USB3.0 PD87w対応 SD/microSDカードリーダー ドッキングステーション 薄型 軽量アルミ合金 USB変換アダプター MacBook ノートパソコン ノートPC surface iPhone15/15Pro iPad Air5/4 Pro2018/2020/2021/2022 Android対応",
   "review_count": 1018,
   "review_average": 4.5,
-  "last_seen": "2026-12-30 16:55",
-  "last_checked": "2027-01-02 16:45"
+  "last_seen": "2027-01-02 23:25",
+  "last_checked": "2027-01-02 23:25"
  },
  "0c8478c914": {
   "records": [
@@ -91477,22 +91482,27 @@
     "t": "2027-01-01 17:22",
     "price": null,
     "point": null
+   },
+   {
+    "t": "2027-01-02 23:25",
+    "price": null,
+    "point": null
    }
   ],
   "product_name": "Anker PowerCore 10000mAh モバイルバッテリー",
   "category": "ガジェット",
-  "slot": "impulse",
-  "badge": "🛒 ついで買い定番",
-  "catch_copy": "コンパクト充電王",
-  "deal_reason": "・軽量で持ち運び楽々\n・高速充電で時間短縮\n・信頼のAnker品質",
-  "score": 93,
+  "slot": "main",
+  "badge": "🔥 本日の目玉",
+  "catch_copy": "軽量で長持ちバッテリー",
+  "deal_reason": "・コンパクトサイズで持ち運び楽々\n・10,000mAhでスマホ2回充電\n・高速PD対応で急速充電",
+  "score": 90,
   "image_url": "",
   "item_url": "",
   "item_code": "",
   "item_name": "",
   "review_count": 0,
   "review_average": 0,
-  "last_seen": "2027-01-01 17:22"
+  "last_seen": "2027-01-02 23:25"
  },
  "81db372c82": {
   "records": [
@@ -101144,23 +101154,28 @@
     "point": 1,
     "via": "track",
     "rv": 164
+   },
+   {
+    "t": "2027-01-02 23:25",
+    "price": 19899,
+    "point": 1
    }
   ],
-  "product_name": "27インチ 180Hz ゲーミングモニター",
-  "category": "日用品・家電",
+  "product_name": "27インチゲーミングモニター 180Hz FHD",
+  "category": "ガジェット",
   "slot": "main",
   "badge": "🔥 本日の目玉",
-  "catch_copy": "滑らか映像で勝利を掴む",
-  "deal_reason": "・180Hzで残像なし\n・1ms応答で快適操作",
-  "score": 85,
+  "catch_copy": "滑らかな高速リフレッシュ",
+  "deal_reason": "・高リフレッシュで残像が少ない\n・フルHDで映像がくっきり\n・省エネ設計で電気代も安心",
+  "score": 92,
   "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/kksmart/cabinet/10767989/imgrc0130211090.jpg?_ex=400x400",
   "item_url": "https://item.rakuten.co.jp/kksmart/hg-27h/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
   "item_code": "kksmart:10000011",
   "item_name": "【新春祭P2倍三日間連続！】ゲーミングモニター 27インチ【★180Hz/ 165Hz/ 144Hz対応】FHD 1920×1080 VA【1ms応答 2mm狭額縁 8mm薄型】pcモニター パソコンモニター VESA FreeSync/HDR/チルト/イヤホン/スピーカー内蔵 Switch2対応 kksmart HG-27H",
   "review_count": 164,
   "review_average": 4.81,
-  "last_seen": "2026-12-03 01:07",
-  "last_checked": "2027-01-02 10:13"
+  "last_seen": "2027-01-02 23:25",
+  "last_checked": "2027-01-02 23:25"
  },
  "d62f0464fb": {
   "records": [
@@ -101188,6 +101203,11 @@
     "t": "2026-12-25 23:43",
     "price": null,
     "point": null
+   },
+   {
+    "t": "2027-01-02 23:25",
+    "price": null,
+    "point": null
    }
   ],
   "product_name": "Logitech K380 Bluetooth キーボード",
@@ -101195,15 +101215,15 @@
   "slot": "main",
   "badge": "🔥 本日の目玉",
   "catch_copy": "どこでも快適タイピング",
-  "deal_reason": "・マルチデバイス対応\n・薄型で持ち運び便利\n・長時間バッテリー",
-  "score": 90,
+  "deal_reason": "・マルチデバイスで簡単切替\n・コンパクトで持ち運び便利\n・静音キーで快適入力",
+  "score": 87,
   "image_url": "",
   "item_url": "",
   "item_code": "",
   "item_name": "",
   "review_count": 0,
   "review_average": 0,
-  "last_seen": "2026-12-25 23:43"
+  "last_seen": "2027-01-02 23:25"
  },
  "ab2d9f42c2": {
   "records": [
@@ -116681,5 +116701,53 @@
   "review_average": 4.76,
   "last_seen": "2027-01-02 16:45",
   "last_checked": "2027-01-02 16:45"
+ },
+ "390583caad": {
+  "records": [
+   {
+    "t": "2027-01-02 23:25",
+    "price": 11480,
+    "point": 1
+   }
+  ],
+  "product_name": "Anero 前後ドライブレコーダー Sonyセンサー",
+  "category": "日用品・家電",
+  "slot": "main",
+  "badge": "🔥 本日の目玉",
+  "catch_copy": "前後同時録画で安心",
+  "deal_reason": "・Sonyセンサーで映像が鮮明\n・前後カメラで全方位記録\n・取り付け簡単で即使用",
+  "score": 88,
+  "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/rainbowshoji/cabinet/st001/1000/imgrc0085011516.jpg?_ex=400x400",
+  "item_url": "https://item.rakuten.co.jp/rainbowshoji/anero-m27/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
+  "item_code": "rainbowshoji:10002181",
+  "item_name": "【衝撃10,332円◎クーポンで】「楽天1位」ドライブレコーダー 前後カメラ Anero 32GBカード付き Sonyセンサー ドライブレコーダ 1440PフルHD高画質 170度広角視野 どらいぶれこーだー 赤外線暗視ライト LED信号機対策 ドラレコ 日本語説明書 クリスマス 安心",
+  "review_count": 302,
+  "review_average": 4.07,
+  "last_seen": "2027-01-02 23:25",
+  "last_checked": "2027-01-02 23:25"
+ },
+ "fa7d944a09": {
+  "records": [
+   {
+    "t": "2027-01-02 23:25",
+    "price": 1000,
+    "point": 1
+   }
+  ],
+  "product_name": "SDカードリーダー Lightning/USB-C",
+  "category": "ガジェット",
+  "slot": "impulse",
+  "badge": "🛒 ついで買い定番",
+  "catch_copy": "簡単接続で即読取",
+  "deal_reason": "・LightningとUSB-C両対応\n・プラグアンドプレイで手軽\n・高速転送で時間短縮",
+  "score": 85,
+  "image_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/bestclick/cabinet/b0700/p0797-01esale.jpg?_ex=400x400",
+  "item_url": "https://item.rakuten.co.jp/bestclick/p0797/?rafcid=wsc_i_is_177e061b-eb39-48c3-b7f7-77763cc32dbf",
+  "item_code": "bestclick:10000583",
+  "item_name": "SDカードリーダー iPhone iPad 専用 簡単使用説明書付き Lightning タイプC USB アプリ不要 双方向 カメラリーダー microSDカード iPad Mini Air Pro対応 Lightning ライトニング USB-C type-C usbメモリ アイフォン アイパッド sd カード アダプタ 写真 転送 |pre",
+  "review_count": 827,
+  "review_average": 4.64,
+  "last_seen": "2027-01-02 23:25",
+  "last_checked": "2027-01-02 23:25"
  }
 }
